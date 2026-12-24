@@ -21,6 +21,6 @@ const has=new Set(C.map(c=>c.number)),ghost=Object.entries(plan).flatMap(([d,ys]
 const shelf=order.filter(c=>c.open).map(nb).join('')+'<i></i>'+order.filter(c=>!c.open).map(nb).join('');
 const js=o=>JSON.stringify(o).replace(/</g,'\\u003c');
 const front=rd('front.html').replace('<!--PICK-->',()=>pick).replace('<!--SHELF-->',()=>shelf).replace('<!--ROWS-->',()=>order.map(row).join('\n')).replace('<!--GHOST-->',()=>ghost).replace('/*NAMES*/{}',()=>js(Object.fromEntries(C.filter(c=>c.open).map(c=>[c.k,c.name])))).replace('/*YEARS*/{}',()=>js(Y)).replace('/*COURSES*/[]',()=>js(C.filter(c=>c.open).map(c=>({id:c.id,name:c.name,key:c.key,k:c.k})))).replace(/const F=\{.*?\},NAMES/s,()=>'const F='+js(cat.form)+',NAMES').replace("color='#1a0a33'","color=''");
-if(art){let f=front.replace(/<!--CLOUD-->[\s\S]*?<!--\/CLOUD-->/g,'').replace(/\/\*DEV\*\/[\s\S]*?\/\*END-DEV\*\/\n?/,'');for(const k in art)f=f.replaceAll(`href="/${k}/"`,`href="${art[k]}"`);return f}
+if(art){let f=front.replace(/<!--CLOUD-->[\s\S]*?<!--\/CLOUD-->/g,'').replace(/\/\*DEV\*\/[\s\S]*?\/\*END-DEV\*\/\n?/,'');for(const k in art)f=f.replaceAll(`href="/${k}/"`,`href="${art[k]}"`);return f.replace('src="/v/b/logo.svg"',`src="data:image/svg+xml;base64,${Buffer.from(rd('brand/logo.svg')).toString('base64')}"`)}
 const build=rd('build.html').replace('/*DEG*/[]',()=>js(Object.keys(Y))).replace('/*HAVE*/{}',()=>js(Object.fromEntries(C.map(c=>[c.number,{name:c.name,open:!!c.open,id:c.id}]))));
 return{front,build}}
