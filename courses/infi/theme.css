@@ -1,0 +1,67 @@
+/* אינפי 1: a maths notebook. squared paper and an orange punched strip (#fa7a17, from Meir's picture).
+   the full orange is only for the strip, the main button, the open tab and progress. text uses a darker orange. */
+:root{--brand:#fa7a17;--on:#2a1503;--grid:light-dark(#e1f1fa,#222a2f);
+--bg:light-dark(#fff,#1a1918);--sf:light-dark(#f7f5f2,#24221f);--card:light-dark(#fff,#2a2825);--ink:light-dark(#2c2b29,#e2ddd7);--mute:light-dark(#645f59,#aaa39b);--line:light-dark(#e4dfd9,#423d37);
+--acc:light-dark(#b04600,#ffa55e);--acc-t:light-dark(#fff2e6,#38281a);--acc-l:light-dark(#fdc797,#7c4d27);
+--orange:light-dark(#b04600,#ffa55e);--orange-t:light-dark(#fff2e6,#38281a);--orange-l:light-dark(#fdc797,#7c4d27);
+--h:var(--acc);--t:var(--acc-t);--l:var(--acc-l);--head:"Frank Ruhl Libre","Times New Roman",serif}
+/* one colour for the page itself. the colours inside graphs and formulas stay */
+[data-h]:not(.rd div),.nums li:nth-child(n){--h:var(--acc);--t:var(--acc-t);--l:var(--acc-l)}
+h1,h2{font-family:var(--head);font-weight:700;letter-spacing:-.005em}h1{font-size:clamp(32px,5.6vw,48px);line-height:1.1}h2{font-size:clamp(23px,3.6vw,29px)}
+h3,h4,.dots button,.rd b,.nums b,.pc.m span{font-family:Assistant,Arial,sans-serif;font-weight:700}.blue .big{font-family:var(--head);font-weight:700}
+button,.go,input,textarea,select{border-radius:8px}
+/* header: the strip sits in the border, so it never touches the text */
+.blue{border-top:16px solid transparent;background:
+ radial-gradient(circle,var(--bg) 3.6px,transparent 4.1px) 50% 0/23px 16px repeat-x border-box,
+ linear-gradient(var(--brand),var(--brand)) 0 0/100% 16px no-repeat border-box,
+ linear-gradient(var(--grid) 1px,transparent 1px) 0 16px/22px 22px border-box,
+ linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/22px 22px border-box,var(--bg);border-bottom:1px solid var(--line)}
+/* the full orange always carries dark text */
+.main,.hot,.dots [aria-current],#steps a[aria-current],.vw [aria-pressed=true],.pc.m .o{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.main:hover,.hot:hover{border-color:var(--acc)}.sol .main{background:var(--h);border-color:var(--h);color:var(--bg)}
+.meter i,.pg i,.map .br i,.pc.g i{background:var(--brand)}#nav a[aria-current]{border-bottom-color:var(--brand)}
+/* chapters: white cards, a thin line, orange only where you stopped */
+.gp h2{color:var(--ink)}.map a{background:var(--card);border:1.5px solid var(--line);border-radius:8px}.map a:hover{border-color:var(--brand)}.map .now{border-color:var(--brand);background:var(--acc-t)}.map .br{background:var(--line)}
+#steps a{background:var(--sf);color:var(--mute);border-radius:8px}#steps a.done::after{color:var(--green)}#steps a[aria-current].done::after{color:var(--on)}
+.ex{border-radius:8px}.ex>summary b{color:var(--ink)}.list a{border-radius:8px}
+:is(.sec p,.sec li,.ex p,.ex li,.bg p,.how,.duo li) b:not([class]){color:inherit}.sol :is(p,li) b:not([class]){color:var(--h)}
+.nums li,.sec h3{border-radius:8px}.nums li{background:var(--sf)}.stp .on{background:var(--acc-t)}
+/* one strong orange per area: the idea number and the small "check" button are outlined */
+.dots [aria-current]{background:var(--acc-t);border:2px solid var(--brand);color:var(--acc)}
+.row input+.main,.row:has(>input[type=text],>input:not([type])) .main{background:var(--card);border-color:var(--brand);color:var(--acc)}
+/* explanations: one colour, one meaning, in the sentence, the formula and the graph. far enough apart to tell at a glance */
+:root{--blue:light-dark(#0b5cad,#83c3ff);--blue-t:light-dark(#dfeefc,#1b3349);--blue-l:light-dark(#a9cff2,#38618a);
+--green:light-dark(#1b7633,#8edc8b);--green-t:light-dark(#e2f5e4,#1f3821);--green-l:light-dark(#a8dbaf,#447345);
+--purple:light-dark(#6a3cbd,#cbb3ff);--purple-t:light-dark(#ece4fb,#33294c);--purple-l:light-dark(#cdb9f1,#5f4c90);
+--pink:light-dark(#b01c78,#ff9fd2);--pink-t:light-dark(#fbe2f1,#46243a);--pink-l:light-dark(#f0b3d6,#80456a);
+--red:light-dark(#c01a2c,#ff8f93);--red-t:light-dark(#fde4e6,#472427);--red-l:light-dark(#f4b4ba,#80424a)}
+b.c-blue{--t:var(--blue-t)}b.c-orange{--t:light-dark(#ffe3ca,#4a311d)}b.c-green{--t:var(--green-t)}b.c-purple{--t:var(--purple-t)}b.c-pink{--t:var(--pink-t)}b.c-red{--t:var(--red-t)}
+/* a marker line under the coloured words */
+:is(.say,.rest>p,.ln p,.duo li,.ex li,.bg p) b[class^=c-]{background:linear-gradient(transparent 58%,var(--t) 58%);padding-inline:3px;margin-inline:-1px;border-radius:3px}
+.hpb[data-p=r]:not(:empty){background:var(--blue-t)}
+.verd.dfn{display:grid;gap:4px;background:none;padding:0}.dfn>span{padding:7px 14px;border-radius:8px}.dfn>.c-orange{background:var(--acc-t)}.dfn>.c-purple{background:var(--purple-t)}
+.hp [data-hp=r][aria-expanded=true]{background:var(--blue-t);border-color:var(--blue-l);color:var(--blue)}
+.modes.pu [aria-pressed=true]{background:var(--purple-t);border-color:var(--purple);color:var(--purple)}
+
+/* marks: a formula that is on the official sheet (tap to see it), and one that is not */
+.fs{display:inline-flex;align-items:center;gap:4px;min-height:0;padding:1px 9px;border:1.5px solid var(--brand);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px/1.6 Assistant,Arial,sans-serif;white-space:nowrap;vertical-align:middle;position:relative}
+button.fs::after{content:'';position:absolute;inset:-10px -5px}.fs .ic{width:15px;height:15px;color:var(--acc)}.fs[aria-expanded=true]{background:var(--acc-t)}
+.fs.no{border:1.5px dashed var(--mute);color:var(--mute);background:none}
+.fsb{margin:10px 0 14px;padding:10px 14px 12px;border:1.5px solid var(--line);border-inline-start:5px solid var(--brand);border-radius:8px;background:var(--card);color:var(--ink);display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;max-width:62ch}
+.fsb>span{min-width:0;max-width:100%}.fsb .katex{white-space:normal!important}.fsb .tag{flex:1 0 100%;margin:0}.fsb a{color:var(--acc)}
+.duo .fl{display:inline-block;padding:3px 6px;margin-inline-end:14px;border-radius:6px}.fl.hit{background:var(--acc-t);outline:2px solid var(--brand)}
+.off{margin-bottom:28px}.pic{display:block;width:100%;padding:0;border:0;overflow-x:auto;background:#fff;border-radius:8px;cursor:zoom-in}.pic img{display:block;width:100%;height:auto}.pic.big{cursor:zoom-out}.pic.big img{width:900px;max-width:none}.memo li{margin-bottom:10px}
+/* when to do what */
+.wg{margin-top:34px}#wl>.wg:first-child{margin-top:20px}.thm .lb{background:var(--t)!important;padding:2px 9px!important;border-radius:6px;margin-inline-end:4px!important}.ex>summary b.c-blue{color:var(--blue)}.ex>summary b.c-pink{color:var(--pink)}.ex>summary b.c-orange{color:var(--orange)}
+@media(max-width:600px){.m3{flex-wrap:nowrap}.m3 .go{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:15px;white-space:nowrap}.m3 .ic{display:none}}
+.chain{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}.chain span{padding:4px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;font-size:16px}.chain i{font-style:normal;color:var(--acc);font-weight:700}
+@media(max-width:600px){#nav a{font-size:13px}}
+
+/* from zero: opens under the idea, with the summary it came from */
+.hp [data-hp=z][aria-expanded=true]{background:var(--acc-t);border-color:var(--brand);color:var(--acc)}
+.hpb[data-p=z]:not(:empty){background:var(--card);border:1.5px solid var(--brand);border-inline-start-width:5px}
+.hpb ol,.hpb ul{padding-inline-start:22px}.hpb li{margin-bottom:6px}
+.sr{margin:14px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}.sr a,.rdg a,.sec .ex a{color:var(--acc)}
+.rdg li{margin-bottom:8px}
+/* derivatives with u: the formula, and under it one example */
+.du .dr{padding:10px 0 12px;border-bottom:1px solid var(--line)}.du .dr>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:18px}.du .dr p{margin:8px 0 0;color:var(--mute);font-size:16px}

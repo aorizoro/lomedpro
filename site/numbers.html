@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>מספרים</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant">
+<style>:root{color-scheme:light dark}body{font:17px/1.6 Assistant,Arial,sans-serif;max-width:760px;margin:auto;padding:28px 18px}input,button{font:inherit;min-height:46px;padding:6px 14px}table{border-collapse:collapse;width:100%;margin-top:18px}td,th{text-align:start;padding:8px;border-bottom:1px solid #8884}</style>
+<body><h1>כמה משתמשים</h1><p>רק ספירות, בלי שמות. "לומדים": כמה אנשים התקדמו באותו יום. "פתיחות": פעם אחת ביום לכל מכשיר.</p><form id="f"><input id="c" type="password" aria-label="הקוד שלך" placeholder="הקוד שלך" autocomplete="off"> <button>להציג</button></form><p id="m" role="status"></p><div id="t"></div>
+<script>
+const W={open:'פתיחות',learn:'לומדים',new:'חדשים',join:'חיברו עוד מכשיר'};
+f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/numbers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.value})}).catch(()=>0);if(!r||!r.ok){m.textContent='הקוד לא נכון.';return}
+const{rows}=await r.json(),tb=document.createElement('table');tb.innerHTML='<tr><th>יום<th>קורס<th>מה<th>כמה</tr>';for(const x of rows){const tr=tb.insertRow();for(const v of[x.d.split('-').reverse().slice(0,2).join('.'),x.c==='all'?'הכול':x.c,W[x.w]||x.w,x.n])tr.insertCell().textContent=v}m.textContent=rows.length?'':'עוד אין נתונים.';t.replaceChildren(tb)};
+</script>

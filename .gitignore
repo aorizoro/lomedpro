@@ -1,0 +1,9 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+*.zip
+shots
+courses/*/index.html
+blind.md
+courses/*/private/

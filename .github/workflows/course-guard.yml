@@ -1,0 +1,23 @@
+# checks every pull request: only one course folder may change, and it must be clean and build. runs with no secrets
+name: course guard
+on: { pull_request: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Only one course folder
+        env: { BASE: "${{ github.event.pull_request.base.sha }}", HEAD: "${{ github.event.pull_request.head.sha }}" }
+        run: |
+          git diff --name-only "$BASE"..."$HEAD" > /tmp/files; cat /tmp/files
+          if grep -vE '^courses/[a-z0-9-]+/[^/]+$' /tmp/files; then echo "::error::Only files inside courses/<id>/ may change"; exit 1; fi
+          ids=$(cut -d/ -f2 /tmp/files | sort -u); [ "$(echo "$ids" | wc -l)" = 1 ] || { echo "::error::One course per pull request"; exit 1; }
+          case "$ids" in infi|madmah) echo "::error::This course belongs to the owner"; exit 1;; esac
+          echo "ID=$ids" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts
+      - name: Guard and build, with the owner's scripts
+        run: node kit/scripts/guard.mjs "courses/$ID" && node kit/scripts/build.mjs "courses/$ID"

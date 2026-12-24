@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{FONTS}}&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script>try{const m=localStorage.getItem('{{ID}}-theme');if(m)document.documentElement.dataset.mode=m;const z=localStorage.getItem('{{ID}}-zoom');if(z)document.documentElement.style.setProperty('--z',z)}catch(e){}</script>
+<style>
+{{STYLE}}</style></head><body>
+<nav id="nav" aria-label="ניווט ראשי"><a href="#home">פרקים</a><a href="#tests">מבחנים</a>{{WHEN}}<a href="#sheet">נוסחאות</a><a href="#track">מעקב</a><button id="th" type="button"></button></nav>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script>
+{{DATA}}
+</script>
+<script>
+{{ENGINE}}
+</script></body></html>
