@@ -30,7 +30,7 @@ MoodlePro שומר את ה־token של Moodle ב־localStorage של `aorizoro.gi
 ## איפה כל דבר יושב
 - **הדפים:** `https://lomedpro.github.io`, מהמאגר `lomedpro/lomedpro.github.io`. שם יש רק את התוצאה של הבנייה, לא עורכים שם ביד. כתובת נפרדת מ־MoodlePro בכוונה.
 - **השרת** (סנכרון בלבד): Cloudflare Worker בשם `lomedpro`, מתוך המאגר הזה. כל push ל־`main` מעלה אותו לבד. מי שנכנס לכתובת שלו מועבר לאתר ב־GitHub עם ההתקדמות שלו (`npm run moved`, `site/moved.html`).
-- **הגשר:** Vercel, `https://lomedpro.vercel.app` (`vercel.json`, `bridge/`). מעביר את `/api/x` לשרת, בשביל דפדפנים שלא מגיעים ל־Cloudflare.
+- **הגשר:** Vercel, `https://lomedprogithubio.vercel.app`, מתוך מאגר הדפים (`vercel.json`, שהבנייה יוצרת). מעביר את `/api/x` לשרת, בשביל דפדפנים שלא מגיעים ל־Cloudflare. מי שפותח שם דף מועבר ל־GitHub.
 - הכתובות רשומות ב־`site/where.json`, וב־`PAGES` שב־`wrangler.jsonc` (רק ממנה השרת מקבל בקשות מבחוץ).
 
 ## להעלות שינוי לדפים

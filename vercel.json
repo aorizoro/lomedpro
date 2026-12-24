@@ -1,8 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": "bridge",
-  "rewrites": [{ "source": "/api/x", "destination": "https://lomedpro.aorizoro.workers.dev/api/x" }]
-}

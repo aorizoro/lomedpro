@@ -45,7 +45,9 @@ wr(`${D}/${id}/index.html`,kept(brand(h,m.name+' למבחן, LomedPro','מסבי
 const{front,build}=makeFront(R,list);wr(D+'/index.html',kept(brand(top(local(front)),'LomedPro','דפי לימוד למבחנים במכון לב. מסבירים מאפס, מתרגלים על שאלות אמיתיות, וזוכרים איפה עצרתם.','/')));wr(D+'/build/index.html',kept(brand(top(local(build)),'איך בונים קורס, LomedPro','בונים דף לימוד לקורס שלכם ביחד עם הקלוד שלכם. לא צריך לדעת לתכנת.','/build/')));
 for(const f of['404.html','numbers.html'])if(fs.existsSync(R+'/site/'+f))wr(D+'/'+f,brand((f==='numbers.html'?top:x=>x)(local(rd(R+'/site/'+f)))));
 // a page can load and send only to this site itself. even a mistake in a course file cannot send anything out
-if(GH)wr(D+'/.nojekyll','');else wr(D+'/_headers',`/*
+// the same repository is also on Vercel, only as the bridge: /api/x goes to the server, and anyone who opens a page there is sent to GitHub
+if(GH){wr(D+'/.nojekyll','');wr(D+'/vercel.json',JSON.stringify({rewrites:[{source:'/api/x',destination:SV+'/api/x'}],redirects:[{source:'/((?!api/).*)',destination:PG+'/$1',permanent:false}]},null,1)+'\n')}
+else wr(D+'/_headers',`/*
   Content-Security-Policy: ${CSP}; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
