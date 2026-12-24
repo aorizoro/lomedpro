@@ -3,6 +3,6 @@
 <body><h1>כמה משתמשים</h1><p>רק ספירות, בלי שמות. "לומדים": כמה אנשים התקדמו באותו יום. "פתיחות": פעם אחת ביום לכל מכשיר.</p><form id="f"><input id="c" type="password" aria-label="הקוד שלך" placeholder="הקוד שלך" autocomplete="off"> <button>להציג</button></form><p id="m" role="status"></p><div id="t"></div>
 <script>
 const W={open:'פתיחות',learn:'לומדים',new:'חדשים',join:'חיברו עוד מכשיר'};
-f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/numbers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.value})}).catch(()=>0);if(!r||!r.ok){m.textContent='הקוד לא נכון.';return}
+f.onsubmit=async e=>{e.preventDefault();const r=await lpApi('POST','numbers',{code:c.value}).catch(()=>0);if(!r||!r.ok){m.textContent='הקוד לא נכון.';return}
 const{rows}=await r.json(),tb=document.createElement('table');tb.innerHTML='<tr><th>יום<th>קורס<th>מה<th>כמה</tr>';for(const x of rows){const tr=tb.insertRow();for(const v of[x.d.split('-').reverse().slice(0,2).join('.'),x.c==='all'?'הכול':x.c,W[x.w]||x.w,x.n])tr.insertCell().textContent=v}m.textContent=rows.length?'':'עוד אין נתונים.';t.replaceChildren(tb)};
 </script>

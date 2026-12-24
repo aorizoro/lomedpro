@@ -1,5 +1,5 @@
 // Saves each student's progress so it follows them between devices. No names, no email, no password:
-// the browser holds one random key in an HttpOnly cookie, and the server knows only its hash.
+// the browser holds one random key, and the server knows only its hash.
 import { DurableObject } from "cloudflare:workers";
 
 const COURSE = /^[a-z0-9-]{2,40}$/, MAX = 200 * 1024, MAX_COURSES = 60, PAIR_MS = 10 * 60e3, COOKIE = "__Host-me";
@@ -67,51 +67,68 @@ export class Stats extends DurableObject {
 const person = async (env, key) => env.PERSON.get(env.PERSON.idFromName(await sha("limud:" + key)));
 const stats = env => env.STATS.get(env.STATS.idFromName("all"));
 
+/** Every action, for both ways in. Gives [what to answer, status, the key to keep: undefined = no change, "" = forget]. */
+async function act(env, hit, m, p, key, b, mayMake) {
+  const need = () => { if (!key && mayMake) return key = rnd(16); };                                          // the first save makes the key
+  const c = p.startsWith("p/") ? p.slice(2) : "";
+  if (c) {
+    if (!COURSE.test(c)) return [{ error: "course" }, 400];
+    if (m === "GET") return [key ? await (await person(env, key)).get(c) : { rev: 0, doc: null }, 200];
+    if (m === "PUT") {
+      const d = b.doc;
+      if (!d || typeof d.s !== "string" || !Number.isInteger(b.rev)) return [{ error: "doc" }, 400];
+      const made = need(); if (!key) return [{ error: "key" }, 400];
+      const r = await (await person(env, key)).put(c, b.rev, { s: d.s, ts: +d.ts || 0, dev: String(d.dev || "").slice(0, 40), p: Number.isFinite(d.p) ? Math.max(0, Math.min(100, Math.round(d.p))) : null }, b.bye === 1);
+      if (r.conflict) return [{ rev: r.rev, doc: r.doc }, 409, made];
+      if (r.full) return [{ error: "full" }, 429, made];
+      if (r.isNew) hit("all", "new");
+      if (r.firstToday) hit(c, "learn");
+      return [{ rev: r.rev, ...(r.doc ? { doc: r.doc } : {}) }, 200, made];
+    }
+  }
+  if (p === "all" && m === "GET") return key ? [{ me: true, courses: await (await person(env, key)).all() }, 200, key] : [{ me: false, courses: {} }, 200];   // also renews the cookie
+  if (p === "pair" && m === "POST") {
+    const made = need(); if (!key) return [{ error: "key" }, 400];
+    for (let i = 0; i < 5; i++) {
+      const code = [...crypto.getRandomValues(new Uint8Array(6))].map(x => ABC[x % ABC.length]).join("");
+      if (await env.PAIR.get(env.PAIR.idFromName(code)).open(key)) return [{ code, ms: PAIR_MS }, 200, made];
+    }
+    return [{ error: "busy" }, 503];
+  }
+  if (p === "join" && m === "POST") {
+    const code = String(b.code || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+    const k = code.length === 6 ? await env.PAIR.get(env.PAIR.idFromName(code)).take() : "";
+    if (!k) return [{ error: "code" }, 404];
+    if (k !== key) hit("all", "join");
+    return [{ ok: true }, 200, k];
+  }
+  if (p === "me" && m === "DELETE") { if (key) await (await person(env, key)).wipe(); return [{ ok: true }, 200, ""]; }
+  if (p === "hit" && m === "POST") { if (!COURSE.test(b.c || "") || b.w !== "open") return [{ error: "hit" }, 400]; hit(b.c, b.w); return [{ ok: true }, 200]; }
+  if (p === "numbers" && m === "POST") { if (!env.OWNER_H || (await sha("owner:" + String(b.code || "").trim())) !== env.OWNER_H) return [{ error: "code" }, 403]; return [{ rows: await stats(env).read() }, 200]; }
+  return [{ error: "not found" }, 404];
+}
+
 export default {
   async fetch(req, env, ctx) {
-    const u = new URL(req.url), p = u.pathname, m = req.method;
+    const u = new URL(req.url), p = u.pathname, m = req.method, from = req.headers.get("Origin");
     if (!p.startsWith("/api/")) return env.ASSETS.fetch(req);
-    if (m !== "GET" && req.headers.get("Origin") !== u.origin) return out({ error: "origin" }, 403);      // only our own pages may write
     const body = async () => { const t = await req.text(); if (t.length > MAX) throw out({ error: "too big" }, 413); try { return JSON.parse(t || "{}") || {}; } catch { throw out({ error: "json" }, 400); } };
     const hit = (c, w) => ctx.waitUntil(stats(env).hit(c, w).catch(() => {}));
+    // the pages on GitHub: one plain POST that holds the method, the path and the browser's key (site/api.js). only from our own address
+    const cors = p === "/api/x" && from === env.PAGES ? { "Access-Control-Allow-Origin": from, "Vary": "Origin" } : null;
     try {
-      let key = getKey(req);
-      const c = p.startsWith("/api/p/") ? p.slice(7) : "";
-      if (c) {
-        if (!COURSE.test(c)) return out({ error: "course" }, 400);
-        if (m === "GET") return out(key ? await (await person(env, key)).get(c) : { rev: 0, doc: null });
-        if (m === "PUT") {
-          const b = await body(), d = b.doc;
-          if (!d || typeof d.s !== "string" || !Number.isInteger(b.rev)) return out({ error: "doc" }, 400);
-          const h = key ? {} : setKey(key = rnd(16));                                                      // the first save makes the key
-          const r = await (await person(env, key)).put(c, b.rev, { s: d.s, ts: +d.ts || 0, dev: String(d.dev || "").slice(0, 40), p: Number.isFinite(d.p) ? Math.max(0, Math.min(100, Math.round(d.p))) : null }, b.bye === 1);
-          if (r.conflict) return out({ rev: r.rev, doc: r.doc }, 409, h);
-          if (r.full) return out({ error: "full" }, 429, h);
-          if (r.isNew) hit("all", "new");
-          if (r.firstToday) hit(c, "learn");
-          return out({ rev: r.rev, ...(r.doc ? { doc: r.doc } : {}) }, 200, h);
-        }
+      if (p === "/api/x") {
+        if (!cors || m !== "POST") return out({ error: "origin" }, 403);
+        const q = await body(), key = /^[0-9a-f]{32}$/.test(q.k || "") ? q.k : "";
+        const [o, st, k] = await act(env, hit, String(q.m || ""), String(q.p || ""), key, q.b || {}, false);
+        return out(q.p === "join" && k ? { ...o, k } : o, st, cors);
       }
-      if (p === "/api/all" && m === "GET") return out(key ? { me: true, courses: await (await person(env, key)).all() } : { me: false, courses: {} }, 200, key ? setKey(key) : {});   // also renews the cookie
-      if (p === "/api/pair" && m === "POST") {
-        const h = key ? {} : setKey(key = rnd(16));
-        for (let i = 0; i < 5; i++) {
-          const code = [...crypto.getRandomValues(new Uint8Array(6))].map(x => ABC[x % ABC.length]).join("");
-          if (await env.PAIR.get(env.PAIR.idFromName(code)).open(key)) return out({ code, ms: PAIR_MS }, 200, h);
-        }
-        return out({ error: "busy" }, 503);
-      }
-      if (p === "/api/join" && m === "POST") {
-        const code = String((await body()).code || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
-        const k = code.length === 6 ? await env.PAIR.get(env.PAIR.idFromName(code)).take() : "";
-        if (!k) return out({ error: "code" }, 404);
-        if (k !== key) hit("all", "join");
-        return out({ ok: true }, 200, setKey(k));
-      }
-      if (p === "/api/me" && m === "DELETE") { if (key) await (await person(env, key)).wipe(); return out({ ok: true }, 200, { "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` }); }
-      if (p === "/api/hit" && m === "POST") { const b = await body(); if (!COURSE.test(b.c || "") || b.w !== "open") return out({ error: "hit" }, 400); hit(b.c, b.w); return out({ ok: true }); }
-      if (p === "/api/numbers" && m === "POST") { const b = await body(); if (!env.OWNER_H || (await sha("owner:" + String(b.code || "").trim())) !== env.OWNER_H) return out({ error: "code" }, 403); return out({ rows: await stats(env).read() }); }
-      return out({ error: "not found" }, 404);
-    } catch (e) { if (e instanceof Response) return e; console.error(e && e.stack || e); return out({ error: "server" }, 500); }
+      if (m !== "GET" && from !== u.origin) return out({ error: "origin" }, 403);                             // only our own pages may write
+      const [o, st, k] = await act(env, hit, m, p.slice(5), getKey(req), m === "GET" ? {} : await body(), true);
+      return out(o, st, k ? setKey(k) : k === "" ? { "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } : {});
+    } catch (e) {
+      if (e instanceof Response) { if (!cors) return e; const h = new Headers(e.headers); for (const x in cors) h.set(x, cors[x]); return new Response(e.body, { status: e.status, headers: h }); }
+      console.error(e && e.stack || e); return out({ error: "server" }, 500, cors || {});
+    }
   },
 };

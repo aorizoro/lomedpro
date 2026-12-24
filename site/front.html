@@ -131,7 +131,7 @@ const n=[...document.querySelectorAll('.shelf .nb')].filter(e=>!e.hidden);docume
 for(const[q,h]of[['.up',!n.length],['#yep',!n.length],['#nop',!!n.length]])document.querySelector(q).hidden=h};
 P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){v.d=b.dataset.d;if(!Y[v.d].includes(v.y))v.y=Y[v.d][0]}else v.y=b.dataset.y;try{localStorage.setItem(K,JSON.stringify(v))}catch(x){}draw()});draw()}
 /*DEV*/{const CS=/*COURSES*/[],$=i=>document.getElementById(i),msg=(t,bad)=>{$('dv-msg').textContent=t;$('dv-msg').style.color=bad?'light-dark(#b3261e,#ffb4ab)':'light-dark(#1b6a30,#9be0a8)'};
-const call=(m,p,b)=>fetch('/api/'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b&&JSON.stringify(b)}).then(async r=>({ok:r.ok,st:r.status,...await r.json().catch(()=>({}))}));
+const call=(m,p,b)=>lpApi(m,p,b).then(async r=>({ok:r.ok,st:r.status,...await r.json().catch(()=>({}))}));
 // how far you got, from this device or from the others, whichever is further
 const show=async()=>{const p={};for(const c of CS)try{const s=JSON.parse(localStorage.getItem(c.key)||'0');if(s&&s.$sum)p[c.id]=s.$sum.p}catch(e){}
 const draw=()=>{for(const c of CS){const a=document.querySelector('.nb.'+c.k+',.nb[data-c="'+c.k+'"]'),v=p[c.id];if(!a||!v)continue;let t=a.querySelector('.pc');if(!t){t=document.createElement('span');t.className='pc';a.querySelector('.lb').append(t);const b=document.createElement('span');b.className='pr';b.innerHTML='<i></i>';a.append(b)}t.textContent=v+'% מאחוריך';a.querySelector('.pr i').style.width=v+'%'}};

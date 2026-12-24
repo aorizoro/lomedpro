@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-all.mjs",
+    "pages": "node scripts/build-all.mjs --pages",
+    "moved": "node scripts/build-all.mjs --moved",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "guard": "node kit/scripts/guard.mjs"

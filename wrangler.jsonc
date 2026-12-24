@@ -13,6 +13,7 @@
     { "name": "STATS", "class_name": "Stats" }
   ] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Person", "Pair", "Stats"] }],
-  // SHA-256 of the owner's code for the numbers page (/numbers). the code itself is not here
-  "vars": { "OWNER_H": "718ed9d66922f5e70bd5136549bfcc8f6ff2c486eef9e639adfe574fcf1a7ef5" }
+  // PAGES: the only address whose pages may use the server from outside (site/where.json holds the same).
+  // OWNER_H: SHA-256 of the owner's code for the numbers page (/numbers). the code itself is not here
+  "vars": { "PAGES": "https://lomedpro.github.io", "OWNER_H": "718ed9d66922f5e70bd5136549bfcc8f6ff2c486eef9e639adfe574fcf1a7ef5" }
 }

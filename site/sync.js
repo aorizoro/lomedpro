@@ -2,7 +2,7 @@
 // So one course file works in both places. data-c = the course's folder name, data-k = the page's localStorage key.
 (()=>{const me=document.currentScript,C=me.dataset.c,K=me.dataset.k,GAP=60000;
 const today=new Date().toLocaleDateString('sv-SE');
-const api=(m,p,b,keep)=>fetch('/api/'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,keepalive:!!keep});
+const api=lpApi;
 try{if(localStorage.getItem('limud-hit-'+C)!==today){localStorage.setItem('limud-hit-'+C,today);api('POST','hit',{c:C,w:'open'}).catch(()=>{})}}catch(e){}
 if(window.claude&&claude.use)return;
 let rev=0,cb=null,last=0,pend=null,timer=0,seen=false,sent='',bye='',pulled=0,dev='';

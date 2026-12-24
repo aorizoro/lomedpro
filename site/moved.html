@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>LomedPro עבר לכתובת חדשה</title>
+<style>:root{color-scheme:light dark}body{font:18px/1.6 Assistant,Arial,sans-serif;max-width:460px;margin:auto;padding:14vh 24px}a{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:10px;background:#2d3475;color:#fff;text-decoration:none;font-weight:700}</style></head>
+<body><h1>עברנו לכתובת חדשה</h1><p id="t">רגע, מעבירים אתכם...</p><a id="a" href="/*PAGES*/">לאתר החדש</a>
+<script>
+// the old address. whoever learned here gets a one-time code, so the new address continues from the same place
+(async()=>{const P='/*PAGES*/',to=P+location.pathname.replace(/index\.html$/,'')+location.hash;a.href=to;
+try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister())}catch(e){}
+try{const me=await fetch('/api/all').then(r=>r.json());if(me.me&&Object.keys(me.courses).length){const r=await fetch('/api/pair',{method:'POST'}).then(r=>r.json());a.href=P+'/#c='+r.code;a.textContent='לאתר החדש, עם ההתקדמות שלי';t.textContent='ההתקדמות שלכם מוכנה לעבור. באתר החדש לוחצים "לחבר", וממשיכים מאותו מקום.';return}}catch(e){}
+location.replace(to)})();
+</script></body></html>

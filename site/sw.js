@@ -1,11 +1,11 @@
-// Keeps every page a student has opened on the device, so it opens also when the connection fails (dorm wifi, a train, no internet).
+// Keeps every page a student has opened on the device, so it opens also when the connection fails (weak wifi, a train, no internet).
 // The network always goes first, so a new version shows right away. /api/ (progress) never passes here: sync.js saves on the device and retries.
 const CACHE = 'lomedpro-1', WAIT = 4000;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(a => Promise.all(a.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const keep = (key, r) => { if (r.ok && r.type === 'basic' && !r.redirected) { const c = r.clone(); return caches.open(CACHE).then(x => x.put(key, c)).catch(() => {}); } };
 // a broken connection usually works on the second try, because the browser opens a new one
-const net = q => fetch(q).catch(() => new Promise(ok => setTimeout(ok, 250)).then(() => fetch(q)));
+const net = q => { const one = () => q.mode === 'navigate' ? fetch(q.url, { cache: 'no-cache' }) : fetch(q); return one().catch(() => new Promise(ok => setTimeout(ok, 250)).then(one)); };
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET' || u.origin !== location.origin || /^\/(api|numbers)(\/|$)/.test(u.pathname)) return;
