@@ -12,18 +12,39 @@ const out = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: s
 const setKey = k => ({ "Set-Cookie": `${COOKIE}=${k}; Path=/; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax` });
 const getKey = r => (/(?:^|;\s*)__Host-me=([0-9a-f]{32})(?:;|$)/.exec(r.headers.get("Cookie") || "") || [])[1] || "";
 
+// The rule the course pages use to join two devices (merge in kit/template/engine.js). Keep both the same.
+const merge = (a, b, newer) => {
+  const o = { ...a };
+  for (const k in b) {
+    const x = a[k], y = b[k];
+    if (x === undefined) o[k] = y;
+    else if (k === "$fin" || k === "$did") { o[k] = { ...x }; for (const j in y) o[k][j] = k === "$did" ? Math.max(x[j] || 0, y[j]) : [...new Set((x[j] || "") + y[j])].join(""); }
+    else if (k[0] === "$" && x && y && typeof x === "object" && typeof y === "object") o[k] = newer ? { ...x, ...y } : { ...y, ...x };
+    else if (k[0] === "$") o[k] = newer ? y : x;
+    else { const w = z => (z.ok ? 4 : 0) + (z.end ? 2 : 0) + (z.n || z.d ? 1 : 0); o[k] = w(y) > w(x) ? y : x; }
+  }
+  return o;
+};
+/** A page that is closing cannot answer "someone else saved meanwhile", so the server joins the two by itself. */
+const joined = (mine, here) => {
+  const a = JSON.parse(mine.s), b = JSON.parse(here.s), t = mine.ts, u = here.ts || 0;
+  const o = (a.$rst || 0) > u ? a : (b.$rst || 0) > t ? b : merge(a, b, u > t);
+  return { s: JSON.stringify(o), ts: Math.max(t, u), dev: "server", p: u > t ? here.p : mine.p };
+};
+
 /** One student: the last saved progress of every course. */
 export class Person extends DurableObject {
   async get(c) { return (await this.ctx.storage.get("c:" + c)) || { rev: 0, doc: null }; }
   /** Saves only on top of what the device has already seen (rev). Otherwise it returns what is here, and the page merges both. */
-  async put(c, rev, doc) {
-    const now = await this.get(c);
+  async put(c, rev, doc, bye) {
+    const now = await this.get(c), other = now.rev !== rev;
+    if (other && bye && now.doc) try { doc = joined(doc, now.doc); rev = now.rev; } catch {}
     if (now.rev !== rev) return { conflict: true, ...now };
     const S = this.ctx.storage, isNew = !(await S.get("since")), d = day();
     if (!now.rev && (await S.list({ prefix: "c:" })).size >= MAX_COURSES) return { full: true };
     const next = { rev: rev + 1, doc, day: d };
     await S.put({ ["c:" + c]: next, ...(isNew ? { since: d } : {}) });
-    return { rev: next.rev, isNew, firstToday: now.day !== d };
+    return { rev: next.rev, isNew, firstToday: now.day !== d, ...(other ? { doc } : {}) };
   }
   async all() { const o = {}; for (const [k, v] of await this.ctx.storage.list({ prefix: "c:" })) o[k.slice(2)] = { p: v.doc.p ?? null, ts: v.doc.ts || 0 }; return o; }
   async wipe() { await this.ctx.storage.deleteAll(); }
@@ -63,12 +84,12 @@ export default {
           const b = await body(), d = b.doc;
           if (!d || typeof d.s !== "string" || !Number.isInteger(b.rev)) return out({ error: "doc" }, 400);
           const h = key ? {} : setKey(key = rnd(16));                                                      // the first save makes the key
-          const r = await (await person(env, key)).put(c, b.rev, { s: d.s, ts: +d.ts || 0, dev: String(d.dev || "").slice(0, 40), p: Number.isFinite(d.p) ? Math.max(0, Math.min(100, Math.round(d.p))) : null });
+          const r = await (await person(env, key)).put(c, b.rev, { s: d.s, ts: +d.ts || 0, dev: String(d.dev || "").slice(0, 40), p: Number.isFinite(d.p) ? Math.max(0, Math.min(100, Math.round(d.p))) : null }, b.bye === 1);
           if (r.conflict) return out({ rev: r.rev, doc: r.doc }, 409, h);
           if (r.full) return out({ error: "full" }, 429, h);
           if (r.isNew) hit("all", "new");
           if (r.firstToday) hit(c, "learn");
-          return out({ rev: r.rev }, 200, h);
+          return out({ rev: r.rev, ...(r.doc ? { doc: r.doc } : {}) }, 200, h);
         }
       }
       if (p === "/api/all" && m === "GET") return out(key ? { me: true, courses: await (await person(env, key)).all() } : { me: false, courses: {} }, 200, key ? setKey(key) : {});   // also renews the cookie

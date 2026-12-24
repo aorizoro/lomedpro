@@ -20,7 +20,7 @@ hues: blue teal green purple pink red orange yellow.
 
 ```js
 CH.push({ k:'deriv', t, glyph:"$f'(x)$", opt:1?,   // k: a-z0-9. opt: not counted in the progress
-  ideas:[{id, t, say, fig?, body?, write?:[[hebrew, formula]], again?, ask?:question, now}],
+  ideas:[{id, t, say, fig?, body?, write?:[[hebrew, formula]], wh?:[title of column 1, title of column 2], again?, ask?:question, now}],
   keys:['לזכור למבחן'],
   demo:{t, p, fig?, lines:[[say, formula?]]},      // or an array. opens line by line
   traps:[{h, bad, good, why}],

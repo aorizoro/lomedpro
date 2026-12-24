@@ -5,20 +5,23 @@ const today=new Date().toLocaleDateString('sv-SE');
 const api=(m,p,b,keep)=>fetch('/api/'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,keepalive:!!keep});
 try{if(localStorage.getItem('limud-hit-'+C)!==today){localStorage.setItem('limud-hit-'+C,today);api('POST','hit',{c:C,w:'open'}).catch(()=>{})}}catch(e){}
 if(window.claude&&claude.use)return;
-let rev=0,cb=null,last=0,pend=null,timer=0,seen=false,sent='',pulled=0,dev='';
+let rev=0,cb=null,last=0,pend=null,timer=0,seen=false,sent='',bye='',pulled=0,dev='';
 const snap=d=>cb&&cb({metadata:{fromCache:false,hasPendingWrites:false},exists:!!d,data:()=>d});
 // what the page has saved on this device right now, in the form the page itself sends
 const cur=()=>{let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}const o={};for(const k in S)if(!k.startsWith('$t'))o[k]=S[k];return{s:JSON.stringify(o),ts:S.$ts||0,dev,p:S.$sum?S.$sum.p:null}};
 // opening a page and looking around is not progress, and does not create anything on the server
 const real=d=>{try{const o=JSON.parse(d.s);return Object.keys(o).some(k=>k[0]!=='$')||['$fin','$idea','$known','$exam'].some(k=>o[k]&&Object.keys(o[k]).length)||!!o.$rst}catch(e){return false}};
 async function pull(){pulled=Date.now();const r=await api('GET','p/'+C);if(!r.ok)throw 0;const j=await r.json();if(!seen||j.rev!==rev){rev=j.rev;seen=true;snap(j.doc)}}
-async function send(d,keep){const r=await api('PUT','p/'+C,{rev,doc:d},keep),j=await r.json();
+async function send(d,keep,leaving){const r=await api('PUT','p/'+C,leaving?{rev,doc:d,bye:1}:{rev,doc:d},keep),j=await r.json();
 if(r.status===409){rev=j.rev;snap(j.doc);return send(cur())}   // another device saved meanwhile: the page merged both, save the result
-if(!r.ok)throw r.status;rev=j.rev;sent=d.s;last=Date.now()}
+if(!r.ok)throw r.status;rev=j.rev;sent=d.s;last=Date.now();if(j.doc){sent=j.doc.s;snap(j.doc)}}   // j.doc: the server joined this save with another device's
 async function flush(){clearTimeout(timer);const p=pend;if(!p)return;pend=null;try{await send(cur());p.ok()}catch(e){if(!pend)pend=p;else p.ok();timer=setTimeout(flush,60000)}}
 const doc={onSnapshot(f,bad){cb=f;const go=n=>pull().catch(()=>{if(n>5)return bad&&bad();setTimeout(()=>go(n+1),4000*n)});go(1);return()=>{cb=null}},
 set(d){dev=d.dev;if(!real(d)||d.s===sent)return Promise.resolve();return new Promise(ok=>{if(pend)pend.ok();pend={ok};clearTimeout(timer);timer=setTimeout(flush,Math.max(0,last+GAP-Date.now()))})}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){const d=cur();if(seen&&real(d)&&d.s!==sent){const b=JSON.stringify({rev,doc:d}).length<60000;send(d,b).then(()=>{if(pend){clearTimeout(timer);pend.ok();pend=null}}).catch(()=>{})}}else if(seen&&Date.now()-pulled>4000)pull().catch(()=>{})});
+// leaving the page (another app, another page, closing): save right now, because there may be no later
+const leave=()=>{const d=cur();if(!seen||!real(d)||d.s===sent||d.s===bye)return;bye=d.s;const small=new Blob([JSON.stringify(d)]).size<60000;send(d,small,1).then(()=>{if(pend){clearTimeout(timer);pend.ok();pend=null}}).catch(()=>{bye=''})};
+addEventListener('pagehide',leave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else if(seen&&Date.now()-pulled>4000)pull().catch(()=>{})});
 addEventListener('online',()=>{if(pend)flush();else if(seen)pull().catch(()=>{})});
 window.claude={use:async n=>n==='db'?{doc:()=>doc}:n==='user'?{id:async()=>'me'}:null};
 })();
