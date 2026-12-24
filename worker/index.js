@@ -8,7 +8,7 @@ const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")
 const sha = async s => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
 const rnd = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const day = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Jerusalem" });
-const out = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...h } });
+const out = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Alt-Svc": "clear", ...h } });
 const setKey = k => ({ "Set-Cookie": `${COOKIE}=${k}; Path=/; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax` });
 const getKey = r => (/(?:^|;\s*)__Host-me=([0-9a-f]{32})(?:;|$)/.exec(r.headers.get("Cookie") || "") || [])[1] || "";
 

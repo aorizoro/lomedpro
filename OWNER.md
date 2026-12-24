@@ -26,3 +26,6 @@ MoodlePro שומר את ה־token של Moodle ב־localStorage של `aorizoro.gi
 4. קוראים שני פרקים כמו סטודנט שלא היה בהרצאה, ומסירים מה שלא עוזר לשאלה ממבחן.
 5. מוסיפים ל־`courses/`. דף הבית מציג אותו לבד לפי `degrees` ו־`year`, עם קרדיט למי שבנה. חומר ותיקייה מוסיפים ב־`catalog.json`. הסטטוס הוא "בתהליך" עד ששני סטודנטים מהקורס למדו ממנו.
 6. את `requests.md` עוברים ומחליטים מה נכנס למנוע.
+
+## Opening without a connection
+`site/sw.js` keeps each page a student has opened on the device (network first, the kept copy only when the network fails or takes over 4 seconds). `site/keep.js` turns it on. Progress never passes there: `sync.js` saves on the device and sends when the connection is back. `Alt-Svc: clear` in `_headers` asks Chrome not to use HTTP/3, which failed for the owner in the dorms with `ERR_QUIC_PROTOCOL_ERROR` (25.12.2026). A change to how files are kept: raise `CACHE` in `sw.js`. Test: open a page, stop the server, open it again.
