@@ -1,10 +1,10 @@
 {
-  // the address is https://lomedpro.<your-subdomain>.workers.dev : a different origin from MoodlePro on purpose (see OWNER.md)
+  // the server for saving progress. the pages are on GitHub (see OWNER.md), and the address here only sends people there
   "name": "lomedpro",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
-  "build": { "command": "npm run build" },
+  "build": { "command": "npm run moved" },
   // only /api/* runs code and counts in the free daily limit. the pages themselves are free
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page" },
   "durable_objects": { "bindings": [
