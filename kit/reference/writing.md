@@ -37,6 +37,13 @@ Leave out history, general cases the course does not ask, and proofs that are no
 - `help.g`, the points: what a checker looks for, in percent, summing to 100. Say it is an estimate unless there is an official rubric (`gv:1`).
 - A solution explains why each step is done, in half a sentence before the formula.
 
+## Homework groups
+
+- A title says what we do ("לצמצם את הגורם שמתאפס"), not the topic ("גבולות, המשך").
+- `nw` compares with the group before, in one sentence: what is the one new thing. If there are two new things, make two groups.
+- `in` is what to remember before starting, up to four lines. The full explanation is in the lesson, so link to it (`see`) and do not repeat it.
+- The hint is a question or one push. The solution ends, where it is true, with **איפה נופלים:** and one real mistake.
+
 ## Traps
 
 Mistakes that cost points in real exams: the wrong line, the right line, and why it is tempting.

@@ -69,6 +69,24 @@ with sync_playwright() as pw:
         go('track'); before = p.locator('.big').inner_text(); see('track'); shot('track'); p.reload(); p.wait_for_timeout(250)
         if p.locator('.big').inner_text() != before or before == '0%': bad.append(f'{w}px: progress was not kept ({before})')
         go('home'); see('home with progress'); shot('home'); print(w, 'px:', len(ks), 'chapters', n, 'tracker', before)
+        # homework: every sheet twice, once as today and once after all the dates, with every intro, hint and solution open
+        go('hw'); hs = p.evaluate("[...document.querySelectorAll('#app .hwl a')].map(a=>a.hash.slice(1))"); see('hw'); shot('hw')
+        if hs:
+            nq = 0
+            for late in (0, 1):
+                if late:
+                    p = c.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+                    p.add_init_script("Date.now=()=>+new Date('2035-01-01')"); p.goto(URL); p.wait_for_timeout(300)
+                for h in hs + [k + '-t' for k in ks]:
+                    go(h); p.evaluate("document.querySelectorAll('#hwp details').forEach(d=>d.open=true)"); p.wait_for_timeout(60); see(h + ' homework')
+                    p.evaluate("document.querySelectorAll('[data-in]').forEach(b=>b.click())"); see(h + ' homework intros')
+                    for t in ('h', 's'):
+                        p.evaluate("t=>document.querySelectorAll('.hwq [data-b='+t+']').forEach(b=>b.click())", t); see(h + (' homework hints' if t == 'h' else ' homework solutions'))
+                    if late: nq += p.locator('.hwq').count() if h in hs else 0
+                    if late and h in hs: shot(h)
+                    if late:
+                        for x in p.evaluate("[...document.querySelectorAll('.hwq')].filter(q=>!q.querySelector('.yes')).map(q=>q.dataset.hw)"): bad.append('no solution: ' + x)
+            print(w, 'px:', len(hs), 'homework sheets', nq, 'exercises')
     b.close()
 for x in dict.fromkeys(errs): print('SCRIPT ERROR', x)
 for x in dict.fromkeys(bad): print('PROBLEM', x)

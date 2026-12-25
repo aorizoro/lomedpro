@@ -69,6 +69,26 @@ COURSE.thm=[{t, ch, c:'conditions', r:'claim', w:'when to use', b:'what breaks w
 
 `theme.css` in the course folder is added after the page's own style: change the colour variables there. `COURSE.fonts` replaces the Google Fonts list.
 
+## Homework
+
+Every exercise sheet of the course, in the order that is easiest to learn. The page makes a "ש״ב" screen from it, and puts each exercise in the practice step of its chapters.
+
+```js
+COURSE.hwNote='where the sheets come from'        // one line under the list
+HW.push({ id:'t3', n:3, t:'רציפות', file:'<drive id>', note:'what is not included',   // id: keep it, the progress hangs on it
+  due:'2026-12-31T23:55', soon:1?,                // still open: solutions of what is להגשה stay locked until then. soon: not published yet, due is a guess
+  why:'…'?,                                       // instead of the usual sentence about a locked solution
+  g:[{ t:'what we do in this group', nw:'what is new here', in:'short intro', see:'cont.jump', p:'common instruction'?,
+    q:[['2ג', 1, 'cont asy', text, hint, solution]] }] })   // number in the sheet, 1 = להגשה, chapters, …
+HWL.t4='…'                                        // packed solutions. written by hwlock.mjs, never by hand
+```
+
+Texts: a new line is a new paragraph, `- ` and `1. ` make lists, `**bold**`, `$formula$`, `<pre>` for code.
+
+**The text form.** `COURSE.hws({id,n,t,file,due}, {1:'*', 3:'א ג'}, R`…`)` writes a whole sheet as one text (see `kit/start/70-hw.js`, and `courses/infi/73-hw1.js`). The second argument is what had to be handed in: `*` = the whole exercise.
+
+**A sheet that is still open:** write it whole in `private/hw4.src.js` (text form), or only the solutions in `private/hw-open.js` as `HWO.t4={'2ג':'…'}`. Then `node kit/scripts/hwlock.mjs courses/<id>` writes the public files. The build stops when an exercise has no solution and is not locked.
+
 ## Mock exam
 
 `MOCK.push({id:'m1', t, mins:180, pick:5, q:[['a1a',10],['b1b',12]]})`: question id and points. `pick`: he answers that many of them. A question with parts: `[['a1a','a1b'],[12,8]]`. `cap`: the most points the multiple choice part can give. `about`: one line on the format.

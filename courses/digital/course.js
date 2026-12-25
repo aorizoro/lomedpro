@@ -1,5 +1,5 @@
 Object.assign(COURSE,{
- id:'digital-lev-5787', title:'מערכות ספרתיות למבחן', short:'מערכות ספרתיות', exam:'', updated:'25.12.2026',
+ id:'digital-lev-5787', title:'מערכות ספרתיות למבחן', short:'מערכות ספרתיות', exam:'2027-02-01', updated:'25.12.2026',
  search:'Hebrew exam-prep page for the Digital Systems (digital logic) course at Machon Lev. From zero: number bases, two\'s complement, codes and Hamming, Boolean algebra, Karnaugh maps, Quine-McCluskey, multiplexers and decoders, adders, flip-flops, state machines, counters. Interactive Karnaugh map, state machine and flip-flop tools, and real past exam questions with checked answers.',
  freqN:13,
  freq:{base:12,sign:11,codes:6,dist:12,bool:8,full:9,canon:6,kmap:12,qm:7,comb:13,mux:11,adder:10,ff:5,fsm:12,design:8,analysis:10,count:5},
@@ -13,7 +13,7 @@ Object.assign(COURSE,{
 // ---- small writing helpers for this course. used by the other files as COURSE.$ ----
 const cx=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').trim();
 // a formula in short writing: AB'+C⊕D, Σ(1,2), Q_1*  ->  latex
-const tex=s=>s.replace(/(\d),(?=\d)/g,'$1,\\allowbreak ').replace(/·/g,'\\cdot ').replace(/…/g,'\\ldots ').replace(/⊕/g,'\\oplus ').replace(/⊙/g,'\\odot ').replace(/Σ/g,'\\Sigma ').replace(/Π/g,'\\Pi ').replace(/→/g,'\\to ').replace(/≥/g,'\\ge ').replace(/≤/g,'\\le ').replace(/≠/g,'\\ne ').replace(/×/g,'\\times ').replace(/−/g,'-').replace(/⌈/g,'\\lceil ').replace(/⌉/g,'\\rceil ').replace(/\*/g,'^{*}').replace(/(?<!text\{)\b(XNOR|XOR|NOR|NAND|AND|OR|NOT)\b/g,'\\;\\text{$1}\\;').replace(/</g,'&lt;').replace(/>/g,'&gt;').trim();
+const tex=s=>s.replace(/\(([^(),\\{}]{1,14}[^(),\\{}]?)\)/g,(z,x)=>/[+⊕]/.test(x)?`{(${x})}`:z).replace(/(\)\}'?)(?=\{\()/g,'$1\\allowbreak ').replace(/(\d),(?=\d)/g,'$1,\\allowbreak ').replace(/·/g,'\\cdot ').replace(/…/g,'\\ldots ').replace(/⊕/g,'\\oplus ').replace(/⊙/g,'\\odot ').replace(/Σ/g,'\\Sigma ').replace(/Π/g,'\\Pi ').replace(/→/g,'\\to ').replace(/≥/g,'\\ge ').replace(/≤/g,'\\le ').replace(/≠/g,'\\ne ').replace(/×/g,'\\times ').replace(/−/g,'-').replace(/⌈/g,'\\lceil ').replace(/⌉/g,'\\rceil ').replace(/\*/g,'^{*}').replace(/(?<!text\{)\b(XNOR|XOR|NOR|NAND|AND|OR|NOT)\b/g,'\\;\\text{$1}\\;').replace(/</g,'&lt;').replace(/>/g,'&gt;').trim();
 const HUE={b:'blue',o:'orange',g:'green',p:'purple',k:'pink',r:'red',t:'teal'};
 // a minus next to a number jumps to its other side in Hebrew text, so it gets a small left-to-right box
 const neg=h=>String(h).split(/(<svg[\s\S]*?<\/svg>|<bdi[\s\S]*?<\/bdi>|\$[^$]*\$|<[^>]*>)/).map((x,k)=>k%2?x:x.replace(/(^|[\s(=,:])[-−](\d+(?:\.\d+)?)(?![\d-])/g,'$1<bdi dir="ltr">−$2</bdi>').replace(/(^|[^\w.>−])(\d+(?:\.\d+)?(?:\s*[+×·=]\s*\d+(?:\.\d+)?)+)/g,'$1<bdi dir="ltr">$2</bdi>')).join('');
