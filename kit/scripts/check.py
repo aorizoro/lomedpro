@@ -54,7 +54,7 @@ with sync_playwright() as pw:
                     see(k + ' worked solution'); shot(k + '-steps')
                 if s == 'x':
                     for d in p.locator('.ex[data-id]').all():
-                        d.locator('summary').first.click(); p.wait_for_timeout(30); n['questions'] += 1; i = d.get_attribute('data-id')
+                        d.locator('summary').first.click(); p.wait_for_timeout(30); n['questions'] += 1; i = d.get_attribute('data-id'); see('Q ' + i + ' open')
                         for q in d.locator('[data-hp]').all(): d.locator(f'[data-hp="{q.get_attribute("data-hp")}"]').click(); see('Q ' + i)
                         if d.locator('.solve.main').count():
                             d.locator('.solve').click(); g = d.locator('[data-hp=g]')

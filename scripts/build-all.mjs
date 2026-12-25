@@ -41,7 +41,7 @@ const fl=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort((a,b)=>(b==='cour
 return{ch:CH.map(c=>[c.k,c.t,c.ideas.map(x=>[x.id,x.t])]),q:Object.fromEntries(Q.map(q=>['x'+q.id,[q.t,q.e?`${EXAMS[q.e][0]} ${EXAMS[q.e][1]}, ${q.r}`:'בסגנון מבחן',q.T[0]]]))}};
 const list=[];
 for(const id of fs.readdirSync(R+'/courses').sort()){const dir=`${R}/courses/${id}`,mf=dir+'/course.json';if(id[0]==='_'||!fs.existsSync(mf))continue;
-const m=JSON.parse(rd(mf));if(m.id!==id||!/^[a-z0-9-]{2,40}$/.test(id))throw new Error(`courses/${id}: "id" in course.json must be the folder name`);
+const m=JSON.parse(rd(mf));if(m.draft){console.log(id+': draft, not published');continue}if(m.id!==id||!/^[a-z0-9-]{2,40}$/.test(id))throw new Error(`courses/${id}: "id" in course.json must be the folder name`);
 let h;if(fs.existsSync(dir+'/page.html'))h=rd(dir+'/page.html');else{execFileSync('node',[R+'/kit/scripts/guard.mjs',dir],{stdio:'inherit'});execFileSync('node',[R+'/kit/scripts/build.mjs',dir],{stdio:'inherit'});h=rd(dir+'/index.html')}
 const k=m.key||(/id:\s*'([\w-]+)'/.exec(rd(dir+'/course.js'))||[])[1]+'-v1';if(!k||k.startsWith('undefined'))throw new Error(id+': no storage key');
 h=top(local(h),`<script src="${V}/sync.js?${tag}" data-c="${id}" data-k="${k}"></script>`);

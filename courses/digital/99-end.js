@@ -1,0 +1,2 @@
+// the questions of 80-bank.js are written as ready html: only the minus signs are fixed here
+Q.forEach(q=>{const n=COURSE.$.neg,f=v=>typeof v==='string'?n(v).replace(/(<[^>]*>|\$[^$]*\$)|(\d),(?=\d)/g,(a,b,c)=>b||c+',<wbr>'):Array.isArray(v)?v.map(f):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,f(x)])):v;for(const k of['p','o','s','sol','hint','why','help'])if(q[k])q[k]=f(q[k])});
