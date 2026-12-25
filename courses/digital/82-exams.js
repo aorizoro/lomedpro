@@ -1,5 +1,6 @@
 // exam questions sorted and solved for this page. the answers were compared with the first form (0000) of each exam
 const{ask,km,sd,ck,tt}=COURSE.$,D='https://drive.google.com/file/d/',x=(k,y,s,id,n)=>EXAMS[k]=[y,s,id?D+id+'/view':'',n||''];
+x('87q','תשפ״ז','הבוחן של השנה, מועד א׳','1kzWBssP9WH4ZBgG8IkUO8PUysttXomtp');
 x('86a','תשפ״ו','סמסטר א׳, מועד א׳','1VTNe-Sjh9MAVs7iWdSop4k3uDgT7d0nd');x('86b','תשפ״ו','סמסטר א׳, מועד ב׳','1NCS-r1T7TqozOFJP1uej0yaiQGJjRvsm');x('86d','תשפ״ו','הטופס של פרומקין (29.1)','1SESw46TvbnGcueLVMXHVmv4o_J58OE9E');
 x('85a','תשפ״ה','סמסטר א׳, מועד א׳','1PBrxiYSXXZofeBcr86_T8GQPr3CIsO-D');x('85b','תשפ״ה','סמסטר א׳, מועד ב׳','1LGVBEZCbWdjB00SLg1y0SCHLfSTr3DTR');
 x('84a','תשפ״ד','סמסטר א׳, מועד א׳','1y8t0F6UgRM5lfRNDULsO-Olihedy5_Wd');x('84b','תשפ״ד','סמסטר א׳, מועד ב׳','1t9WXjUSjYVqP2cVrvaawE73xxXEpSUfK');x('84c','תשפ״ד','מועד א׳, סמינרים (26.2)','13enJBKxmhLyMIOcyqrfEIY5l6kmYLoMN');
