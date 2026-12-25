@@ -1,4 +1,4 @@
-// "what do I do when I see this": from the questions of the 15 exams
+// "what do I do when I see this": from the questions of the 24 exams
 COURSE.when=COURSE.$.fx([
 ['ספירה','count','"עשרה אנשים, כל אחד בוחר..."','מי בוחר הוא המעריך: (אפשרויות) בחזקת (כמה בוחרים).','להפוך בין הבסיס למעריך.'],
 ['ספירה','count','"לפחות אחד", "לא כולם"','סופרים את ההפך ומחסרים מהכול.','לבחור אחד ואז "את השאר". זה סופר פעמיים.'],
