@@ -109,5 +109,5 @@ b.c-blue,b.c-teal,b.c-green,b.c-purple,b.c-pink,b.c-red,b.c-orange,b.c-yellow{co
 /* a solution that opens line by line */
 .stepper{max-width:760px}.ln{border-inline-start:4px solid var(--line);padding:6px 16px 2px;margin-bottom:10px}.ln.on{border-color:var(--h);background:var(--t);border-radius:0;padding-block:10px 4px}.ln p{margin-bottom:6px}
 .stepper .ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:6px;max-width:460px;margin-top:14px}
-.bg .no,.bg .yes{overflow-x:auto}.freq{font-weight:700;color:var(--h)}.ex .katex{white-space:nowrap}.opts .katex-display{margin:0!important}
+.bg .no,.bg .yes{overflow-x:auto}.freq{font-weight:700;color:var(--h)}.ex .katex{white-space:nowrap}.ex .lng .katex{white-space:normal}.opts .katex-display{margin:0!important}
 .nt{justify-content:flex-start;text-align:start;gap:12px;padding:10px 20px;max-width:100%;line-height:1.35}.nt small{display:block;font-size:15px}

@@ -50,4 +50,6 @@ Mistakes that cost points in real exams: the wrong line, the right line, and why
 
 ## Formulas in Hebrew text
 
+An arrow (→ ⇒) between Hebrew words points the wrong way for someone reading right to left. Write "לכן", "אז", "מ־… ל־…", or put the whole chain in one formula: `$a=b ⇒ c=d$`. The two directions of an "אם ורק אם" are "כיוון אחד" and "הכיוון השני".
+
 Formulas go in `$…$` inside the sentence and `$$…$$` on their own line; use `R` (String.raw) for strings with a backslash. Keep Hebrew out of the formula and beside it. Before a number or a formula write a maqaf: `ב־$1$`. Break a long chain into two lines: the page shrinks a wide formula, but only down to 72%.
