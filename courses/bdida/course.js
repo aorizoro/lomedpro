@@ -1,5 +1,5 @@
 Object.assign(COURSE,{
- id:'bdida-lev-5787', title:'בדידה למבחן', short:'בדידה', exam:'', updated:'25.12.2026',
+ id:'bdida-lev-5787', title:'בדידה למבחן', short:'בדידה', exam:'2027-02-10', updated:'25.12.2026',
  search:'Hebrew exam-prep page for the Discrete Mathematics course at Machon Lev (120302). From zero: counting, permutations, stars and bars, binomial identities, inclusion-exclusion, recurrences, sets, relations, equivalence and order, functions, cardinalities, and the proofs asked in the exam. Real past exam questions and all the exercise sheets, each with a hint and a full checked solution.',
  groups:[
   {t:'לבוחן: לספור',hue:'blue',ch:['count','arr','bars','binom']},
@@ -23,7 +23,7 @@ const SY={'∈':'\\in ','∉':'\\notin ','⊆':'\\subseteq ','⊈':'\\nsubseteq 
 const tex=s=>{s=s.replace(/C\(([^(),]+),([^(),]+)\)/g,'\\binom{$1}{$2}').replace(/(\d),(?=\d{3}(?!\d))/g,'$1{,}').replace(/(\{,\}\d{3}),(?=\d{3}(?!\d))/g,'$1{,}').replace(/(\{,\}\d{3}),(?=\d{3}(?!\d))/g,'$1{,}');if(s.length>26)s=s.replace(/([^{\\]),(?!\})\s*/g,'$1,\\allowbreak ');return s.replace(/[∈∉⊆⊈⊇⊂∪∩⋃⋂∅∀∃≤≥≠→⇒⇐⇔∘×·…ℵℕℤℚℝℂ∞∼△≈±π−φ]/g,c=>SY[c]).replace(/</g,'&lt;').replace(/>/g,'&gt;').trim()};
 const HUE={b:'blue',o:'orange',g:'green',p:'purple',k:'pink',r:'red',t:'teal'};
 // a minus or a sum next to Hebrew jumps to its other side, so it gets a small left-to-right box
-const neg=h=>String(h).split(/(<svg[\s\S]*?<\/svg>|<bdi[\s\S]*?<\/bdi>|\$[^$]*\$|<[^>]*>)/).map((x,k)=>k%2?x:x.replace(/(^|[\s(=,:])[-−](\d+(?:\.\d+)?)(?![\d-])/g,'$1<bdi dir="ltr">−$2</bdi>').replace(/(^|[^\w.>−])(\d+(?:\.\d+)?(?:\s*[+×·=]\s*\d+(?:\.\d+)?)+)/g,'$1<bdi dir="ltr">$2</bdi>')).join('');
+const neg=h=>String(h).split(/(<svg[\s\S]*?<\/svg>|<bdi[\s\S]*?<\/bdi>|\$\$[^$]*\$\$|\$[^$]*\$|<[^>]*>)/).map((x,k)=>k%2?x:x.replace(/(^|[\s(=,:])[-−](\d+(?:\.\d+)?)(?![\d-])/g,'$1<bdi dir="ltr">−$2</bdi>').replace(/(^|[^\w.>−])(\d+(?:\.\d+)?(?:\s*[+×·=]\s*\d+(?:\.\d+)?)+)/g,'$1<bdi dir="ltr">$2</bdi>')).join('');
 // one line: **bold**, [b:colour], $short formula$
 const i=s=>neg(s.replace(/\$\$?([^$]+)\$\$?/g,(m,x)=>m.startsWith('$$')?'$$'+tex(x)+'$$':'$'+tex(x)+'$').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([bogpkrt]):((?:[^\[\]]|\[[^\]]*\])+)\]/g,(_,h,x)=>`<b class="c-${HUE[h]}">${x}</b>`).replace(/([א-ת])-(?=[\d$A-Za-z(])/g,'$1־'));
 // a block: paragraphs, "- " lists, "1. " lists, "> " key line, "| a | b |" tables (first row is the head)
