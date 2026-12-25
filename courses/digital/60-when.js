@@ -1,4 +1,4 @@
-// "what do I do when I see this": from the questions of the 13 exams
+// "what do I do when I see this": from the questions of the 18 exams
 COURSE.when=COURSE.$.fx([
 {g:'מספרים וקודים',ch:'base',s:'"באיזה בסיס נכונה המשוואה"',d:'כותבים כל מספר עם $r$, פותרים, ובודקים שהבסיס גדול מכל ספרה.',m:'לשכוח לבדוק את הספרות.'},
 {g:'מספרים וקודים',ch:'base',s:'מספר ארוך עם נקודה, ובסיסים 2, 4, 8, 16',d:'מחלקים לקבוצות **מהנקודה החוצה**. בלי חישוב.',m:'משלימים אפסים מימין לשבר, לא משמאל.'},
