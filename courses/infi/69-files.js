@@ -1,5 +1,6 @@
 // written by up/files_js.py: summaries in the shared Drive folder, code:[name, Drive id]
-COURSE.files={V01:['חקירת פונקציה, מצגת','1TxG7ex0Skr2-8l4uBrMuaEkCbPc9X_tW'],
+COURSE.files={K01:['סדרות, חלק ראשון','1rvy9Pq3929-gzjmPom9_zCQBxe7Gj1s8'],K02:['סדרות, חלק שני','1KcIhjCxpI3qHRH1xileeDJggcqTvFW8v'],K03:['גבולות, חלק ראשון','1ubdvq2ERVrQXP9AUJpg73EtbUGwjo453'],K04:['גבולות, חלק שני','1u-XiNrHfM51OeHsr2VhoU2XBLUpwjTIu'],K05:['גבולות, חלק שלישי','1fvbSMXhpSEmMhdrqXE49VCgNCekrtUWh'],K06:['רציפות, חלק ראשון','1qaHN1O77cWzA8dWbOpgd_9xL6m7cK9Os'],K07:['רציפות, חלק שני','1aB5jmVaq4P2oHGFheNDMJCZKEKfM7FKS'],K08:['גזירות, חלק שלישי','18IhAF9T77IoCB-0ihekbcZEQ_5UxdUpq'],K09:['גזירות, חלק ראשון','1VrnIGq0WmrV2_2pmfo_QNiaTfxq1VFXu'],K10:['גזירות, חלק שני','1xTU7_9M-1HG4DjDZlfAH1WHH2l1NFpkE'],K11:['אסימפטוטות','1yvXpMRQHnqfNZwG-l8D9JvmyO35xMNZ8'],
+V01:['חקירת פונקציה, מצגת','1TxG7ex0Skr2-8l4uBrMuaEkCbPc9X_tW'],
 H01:["טכניקות פתרון וסיכומים קצרים",'1XkzEWG-vfpyxG6Gz76dyO-fkutzlsXTq'],
 E01:["סדרות, לפי פטרון",'1jLX6f7J32P7InUDxgaejjV4Xg8Ah3rpp'],
 E02:["גבולות ורציפות, לפי פטרון",'1vtbc3qbGWBTcpnd-CX0u3L_Hugi1hO3_'],
@@ -57,4 +58,4 @@ Z18:["זום 17",'1yfsJGM3vbz9qWfy-MgWuF9eWaHRMtVJH'],
 Z19:["זום 18",'1EtgILUwc9Xd4NaNmPiyiUqzyhKCcanC3'],
 Z20:["זום 19",'1-jUoCj7LRtzokf71mw_vOzxqUZkGto0o'],
 Z21:["זום 20",'1RghC9TDL9UvtJNYUfBFG3txVTuBAmAMV']};
-COURSE.by={V:'ד״ר יערה אביעד, תשפ״ז',T:'תרגול של מוריה סגרון, סיכמה מיכל טישלר',Z:'מוריה סגרון, סיכמה מיכל טישלר',Y:'הרצאה של יפית מעיין, סיכמה מיכל טישלר',W:'מאיר וינשטאט',N:'ד״ר יפית מעיין',E:'הרצאות של עמיקם פטרון, סיכם איתן',P:'פנינה',H:'אלחנן, הנדסת חשמל',M:'מירי, מההרצאות של איבי קדרון'};
+COURSE.by={K:'ד״ר איבי קדרון, ההרצאות של תשפ״ז',V:'ד״ר יערה אביעד, תשפ״ז',T:'תרגול של מוריה סגרון, סיכמה מיכל טישלר',Z:'מוריה סגרון, סיכמה מיכל טישלר',Y:'הרצאה של יפית מעיין, סיכמה מיכל טישלר',W:'מאיר וינשטאט',N:'ד״ר יפית מעיין',E:'הרצאות של עמיקם פטרון, סיכם איתן',P:'פנינה',H:'אלחנן, הנדסת חשמל',M:'מירי, מההרצאות של איבי קדרון'};

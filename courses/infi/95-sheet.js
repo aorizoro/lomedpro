@@ -12,9 +12,9 @@ for(const k in U){const q=Q.find(x=>x.id===k);if(!q)throw new Error('95-sheet: n
 
 // marks in the lessons: by row of "how to write it". x = not on the sheet
 const W={'lim.expo':['x'],'lim.trig':['x'],'lim.lop':['','x'],'deriv.slope':['','','x'],'deriv.bydef':['s:tr_cosm','x'],'deriv.rules':['x','x'],'tan.line':['x','x'],'asy.slant':['x','x'],'eq.lag':['x'],
-'int.which':['','','','s:int_x,int_atan'],'int.sub':['','s:der_sin','','s:int_pow'],'int.parts':['x','s:der_atan','s:int_x'],'int.pf':['','','s:int_x'],'int.sq':['','s:int_x','','s:int_atan'],'defint.riem':['x','x','','s:sum1,sum2'],'area.tanarea':['x']};
+'int.basic':['s:int_pow','s:int_x','s:int_pow','s:int_sin,int_cos','s:int_exp'],'int.which':['','','','s:int_x,int_atan'],'int.sub':['','s:der_sin','','s:int_pow'],'int.parts':['x','s:der_atan','s:int_x'],'int.pf':['','','s:int_x'],'int.sq':['','s:int_x','','s:int_atan'],'defint.riem':['x','x','','s:sum1,sum2'],'area.tanarea':['x']};
 for(const k in W){const[c,i]=k.split('.'),x=CH.find(z=>z.k===c).ideas.find(z=>z.id===i);W[k].forEach((m,n)=>{if(m)x.write[n][1]+=' [['+m+']]'})}
 // and in the worked solutions: chapter.solution number, then line
-const D={'lim.1':{0:'x',1:'s:der_ln,der_cos',2:'x'},'deriv.1':{1:'s:tr_cosm',3:'x'},'tan.0':{3:'x'},'inv.0':{2:'s:der_exp'},'asy.0':{3:'s:der_atan'},'ext.0':{2:'s:der_pow'},'eq.0':{3:'s:der_exp,der_pow'},'eq.1':{1:'s:der_ln,der_exp,der_atan'},
+const D={'lim.1':{0:'x',1:'s:der_ln,der_cos',2:'x'},'deriv.1':{1:'s:tr_cosm',3:'x'},'tan.0':{3:'x'},'inv.0':{2:'s:der_exp'},'asy.0':{3:'s:der_atan'},'ext.0':{4:'s:der_pow'},'ext.1':{2:'s:der_pow'},'eq.0':{3:'s:der_exp,der_pow'},'eq.1':{1:'s:der_ln,der_exp,der_atan'},
 'int.0':{2:'x s:int_exp'},'int.1':{0:'s:tr_sin2',4:'s:int_x,int_atan1'},'int.2':{0:'x s:int_sin,int_cos'},'defint.0':{0:'x',3:'s:sum2',5:'s:int_pow'},'defint.1':{1:'s:int_pow'},'area.0':{3:'s:int_pow'},'area.1':{0:'x s:der_atan',3:'x'}};
 for(const k in D){const[c,i]=k.split('.'),d=[].concat(CH.find(z=>z.k===c).demo)[i];for(const n in D[k])d.lines[n][0]+=D[k][n].split(' ').map(m=>' [['+m+']]').join('')}
