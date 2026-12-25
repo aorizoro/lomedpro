@@ -63,9 +63,10 @@ COURSE.fs={der_ln:'(\\ln x)\'=\\frac1x'}          // one formula of the official
 '… [[s:der_ln]] … [[x]]'                          // inside a text: a mark "on the sheet" that opens it, or "not on the sheet, remember it"
 q.fs='der_ln int_x'                               // which formulas help in this question
 COURSE.freq={deriv:28}, COURSE.freqN:29           // in how many exams a topic appears, when not every exam is in Q
+COURSE.links=[["when-thm","book","text"]]   // optional: extra buttons on the home page
 COURSE.first=["rec","card"], COURSE.firstWhy:"קודם מה שבטוח במבחן"   // optional: these chapters open the short list, before the order by number of exams
 COURSE.when=[{g:'group', ch, s:'what you see in the question', d:'what you do', m:'where people fall'}]   // the "what when" page
-COURSE.thm=[{t, ch, c:'conditions', r:'claim', w:'when to use', b:'what breaks without a condition'}], COURSE.cex=[{ch, c:'false claim', x:'counterexample'}], COURSE.chain=[['A','>','B']]
+COURSE.thm=[{t, ch, y:"when it was asked", c:"conditions", r:"claim", w:"when to use", b:"what breaks without a condition", k:"the trick of the proof", pf:"title of a line-by-line proof in some chapter.demo, or [['why',R`$$line$$`],…]", g:0}], COURSE.thmG=[["group title","one line"]], COURSE.thmHead="top line", COURSE.cex=[{ch, c:'false claim', x:'counterexample'}], COURSE.chain=[['A','>','B']]
 ```
 
 `theme.css` in the course folder is added after the page's own style: change the colour variables there. `COURSE.fonts` replaces the Google Fonts list.
