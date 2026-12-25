@@ -35,14 +35,19 @@ const brand=(h,t,d,u)=>{if(!h.includes('</title>'))throw new Error('no </title>'
 const CSP=`default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${GH?' '+SV+' '+BG:''}; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'`;
 const top=(h,more='')=>{if(!h.includes('<meta charset="utf-8">'))throw new Error('no charset line');return h.replace('<meta charset="utf-8">',`<meta charset="utf-8">${GH?`<meta http-equiv="Content-Security-Policy" content="${CSP}">`:''}<script src="${V}/api.js?${tag}"${GH?` data-api="${SV}/api/x" data-api2="${BG}/api/x"`:''}></script>${more}${GH?`<script src="${V}/phone.js?${tag}"></script>`:''}`)};
 const kept=h=>{if(!h.includes('</head>'))throw new Error('no </head>');return h.replace('</head>',`<script src="${V}/keep.js?${tag}" defer></script></head>`)};
+// the numbers page shows names, and the counters hold only short keys (worker/index.js). a course made with the kit gives its names by itself
+const names={},namesOf=dir=>{if(fs.existsSync(dir+'/names.json'))return JSON.parse(rd(dir+'/names.json'));
+const fl=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort((a,b)=>(b==='course.js')-(a==='course.js')||a.localeCompare(b)),{CH,Q,EXAMS}=new Function('const R=String.raw,COURSE={},CH=[],Q=[],FIG={},EXAMS={},SRC={},MOCK=[],SHEET=[];\n'+fl.map(f=>`{${rd(dir+'/'+f)}\n}`).join('\n')+'\nreturn{CH,Q,EXAMS}')();
+return{ch:CH.map(c=>[c.k,c.t,c.ideas.map(x=>[x.id,x.t])]),q:Object.fromEntries(Q.map(q=>['x'+q.id,[q.t,q.e?`${EXAMS[q.e][0]} ${EXAMS[q.e][1]}, ${q.r}`:'בסגנון מבחן',q.T[0]]]))}};
 const list=[];
 for(const id of fs.readdirSync(R+'/courses').sort()){const dir=`${R}/courses/${id}`,mf=dir+'/course.json';if(id[0]==='_'||!fs.existsSync(mf))continue;
 const m=JSON.parse(rd(mf));if(m.id!==id||!/^[a-z0-9-]{2,40}$/.test(id))throw new Error(`courses/${id}: "id" in course.json must be the folder name`);
 let h;if(fs.existsSync(dir+'/page.html'))h=rd(dir+'/page.html');else{execFileSync('node',[R+'/kit/scripts/guard.mjs',dir],{stdio:'inherit'});execFileSync('node',[R+'/kit/scripts/build.mjs',dir],{stdio:'inherit'});h=rd(dir+'/index.html')}
 const k=m.key||(/id:\s*'([\w-]+)'/.exec(rd(dir+'/course.js'))||[])[1]+'-v1';if(!k||k.startsWith('undefined'))throw new Error(id+': no storage key');
 h=top(local(h),`<script src="${V}/sync.js?${tag}" data-c="${id}" data-k="${k}"></script>`);
-wr(`${D}/${id}/index.html`,kept(brand(h,m.name+' למבחן, LomedPro','מסבירים כל נושא מאפס, ואז מתרגלים על שאלות ממבחנים אמיתיים.',`/${id}/`)));list.push({...m,key:k});console.log(id,(h.length/1024|0)+' KB')}
-const{front,build}=makeFront(R,list);wr(D+'/index.html',kept(brand(top(local(front)),'LomedPro','דפי לימוד למבחנים במכון לב. מסבירים מאפס, מתרגלים על שאלות אמיתיות, וזוכרים איפה עצרתם.','/')));wr(D+'/build/index.html',kept(brand(top(local(build)),'איך בונים קורס, LomedPro','בונים דף לימוד לקורס שלכם ביחד עם הקלוד שלכם. לא צריך לדעת לתכנת.','/build/')));
+wr(`${D}/${id}/index.html`,kept(brand(h,m.name+' למבחן, LomedPro','מסבירים כל נושא מאפס, ואז מתרגלים על שאלות ממבחנים אמיתיים.',`/${id}/`)));list.push({...m,key:k});names[id]={n:m.name,c:m.color,...namesOf(dir)};console.log(id,(h.length/1024|0)+' KB')}
+wr(D+V+'/names.json',JSON.stringify(names));
+const seen=(h,c)=>h.replace('</body>',`<script>lpHit('${c}')</script></body>`),{front,build}=makeFront(R,list);wr(D+'/index.html',kept(brand(top(local(seen(front,'site'))),'LomedPro','דפי לימוד למבחנים במכון לב. מסבירים מאפס, מתרגלים על שאלות אמיתיות, וזוכרים איפה עצרתם.','/')));wr(D+'/build/index.html',kept(brand(top(local(seen(build,'build'))),'איך בונים קורס, LomedPro','בונים דף לימוד לקורס שלכם ביחד עם הקלוד שלכם. לא צריך לדעת לתכנת.','/build/')));
 for(const f of['404.html','numbers.html'])if(fs.existsSync(R+'/site/'+f))wr(D+'/'+f,brand((f==='numbers.html'?top:x=>x)(local(rd(R+'/site/'+f)))));
 // a page can load and send only to this site itself. even a mistake in a course file cannot send anything out
 // the same repository is also on Vercel, only as the bridge: /api/x goes to the server, and anyone who opens a page there is sent to GitHub

@@ -32,6 +32,26 @@ const joined = (mine, here) => {
   return { s: JSON.stringify(o), ts: Math.max(t, u), dev: "server", p: u > t ? here.p : mine.p };
 };
 
+// What one student did in a course, as short marks, for the counters (/numbers). Each mark is counted once per student, and only the counts leave this object.
+// p:all took part · s:chapter started · k:chapter "I already know it" · i:chapter.idea understood · f:chapter.step finished · t:question tried · w:question answered wrong
+const MARK = /^[a-z0-9][a-z0-9._-]{0,39}$/i, MAX_MARKS = 1500;
+const marks = s => {
+  const o = new Set(), add = (t, k) => { if (MARK.test(k) && o.size < MAX_MARKS) o.add(t + ":" + k); };
+  let S; try { S = JSON.parse(s) || {}; } catch { return []; }
+  const on = n => Object.entries(S[n] && typeof S[n] === "object" ? S[n] : {}).filter(x => x[1]);
+  for (const [k] of on("$idea")) { add("i", k); add("s", k.split(".")[0]); }
+  for (const [k, v] of on("$fin")) { add("s", k); for (const x of String(v).slice(0, 9)) add("f", k + "." + x); }
+  for (const [k] of on("$known")) add("k", k);
+  for (const k in S) {
+    const z = S[k]; if (k[0] === "$" || !z || typeof z !== "object") continue;
+    const bad = z.w || z.n > 0 || (z.end && !z.ok);
+    if (bad || z.ok || z.end) { add("t", k); if (k[0] === "c") add("s", k.slice(1)); }
+    if (bad) add("w", k);
+  }
+  if (o.size) add("p", "all");
+  return [...o];
+};
+
 /** One student: the last saved progress of every course. */
 export class Person extends DurableObject {
   async get(c) { return (await this.ctx.storage.get("c:" + c)) || { rev: 0, doc: null }; }
@@ -42,9 +62,12 @@ export class Person extends DurableObject {
     if (now.rev !== rev) return { conflict: true, ...now };
     const S = this.ctx.storage, isNew = !(await S.get("since")), d = day();
     if (!now.rev && (await S.list({ prefix: "c:" })).size >= MAX_COURSES) return { full: true };
-    const next = { rev: rev + 1, doc, day: d };
-    await S.put({ ["c:" + c]: next, ...(isNew ? { since: d } : {}) });
-    return { rev: next.rev, isNew, firstToday: now.day !== d, ...(other ? { doc } : {}) };
+    const next = { rev: rev + 1, doc, day: d }, firstToday = now.day !== d, firstAny = firstToday && (await S.get("last")) !== d;
+    // new marks go out on the first save of a day, on every third save and when leaving. not on each one, to stay far from the free daily limit
+    let fresh = [];
+    if (firstToday || bye || next.rev % 3 === 0) { const had = (await S.get("m:" + c)) || [], h = new Set(had); fresh = marks(doc.s).filter(x => !h.has(x)); if (had.length + fresh.length > 2 * MAX_MARKS) fresh = []; if (fresh.length) await S.put("m:" + c, [...had, ...fresh]); }
+    await S.put({ ["c:" + c]: next, ...(isNew ? { since: d } : {}), ...(firstAny ? { last: d } : {}) });
+    return { rev: next.rev, isNew, firstToday, firstAny, fresh, ...(other ? { doc } : {}) };
   }
   async all() { const o = {}; for (const [k, v] of await this.ctx.storage.list({ prefix: "c:" })) o[k.slice(2)] = { p: v.doc.p ?? null, ts: v.doc.ts || 0 }; return o; }
   async wipe() { await this.ctx.storage.deleteAll(); }
@@ -57,18 +80,32 @@ export class Pair extends DurableObject {
   async alarm() { await this.ctx.storage.deleteAll(); }
 }
 
-/** Counters only: day, course, what, how many. Nothing here points at a person. */
+/** Counters only. n: day, course, what, how many. t: course, mark, how many students (since the start). Nothing here points at a person. */
 export class Stats extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS n(d TEXT, c TEXT, w TEXT, n INTEGER, PRIMARY KEY(d,c,w))"); }
-  async hit(c, w) { this.ctx.storage.sql.exec("INSERT INTO n VALUES(?,?,?,1) ON CONFLICT(d,c,w) DO UPDATE SET n=n+1", day(), c, w); }
-  async read() { return this.ctx.storage.sql.exec("SELECT d,c,w,n FROM n ORDER BY d DESC, c, w LIMIT 5000").toArray(); }
+  constructor(ctx, env) {
+    super(ctx, env); this.q = ctx.storage.sql; this.left = {};
+    this.q.exec("CREATE TABLE IF NOT EXISTS n(d TEXT, c TEXT, w TEXT, n INTEGER, PRIMARY KEY(d,c,w))");
+    this.q.exec("CREATE TABLE IF NOT EXISTS t(c TEXT, w TEXT, n INTEGER, PRIMARY KEY(c,w)) WITHOUT ROWID");
+  }
+  // the pages are open to everyone, so a ceiling on how many different rows can be made: a stranger cannot fill the table with junk
+  up(box, max, count, ins, upd, args, by) {
+    if (this.left[box] === undefined) this.left[box] = max - count();
+    if (this.left[box] <= 0) return void this.q.exec(upd, by, ...args);
+    if (this.q.exec(ins, ...args, by).one().n === by) this.left[box]--;
+  }
+  async add(rows, c, fresh = []) {
+    const d = day(); if (this.d !== d) { this.d = d; delete this.left.n; }
+    for (const [x, w, by] of rows) this.up("n", 600, () => this.q.exec("SELECT COUNT(*) n FROM n WHERE d=?", d).one().n, "INSERT INTO n VALUES(?,?,?,?) ON CONFLICT(d,c,w) DO UPDATE SET n=n+excluded.n RETURNING n", "UPDATE n SET n=n+? WHERE d=? AND c=? AND w=?", [d, x, w], by);
+    for (const w of fresh) this.up("t", 30000, () => this.q.exec("SELECT COUNT(*) n FROM t").one().n, "INSERT INTO t VALUES(?,?,?) ON CONFLICT(c,w) DO UPDATE SET n=n+excluded.n RETURNING n", "UPDATE t SET n=n+? WHERE c=? AND w=?", [c, w], 1);
+  }
+  async read() { return { today: day(), rows: this.q.exec("SELECT d,c,w,n FROM n ORDER BY d DESC, c, w LIMIT 5000").toArray(), marks: this.q.exec("SELECT c,w,n FROM t").toArray() }; }
 }
 
 const person = async (env, key) => env.PERSON.get(env.PERSON.idFromName(await sha("limud:" + key)));
 const stats = env => env.STATS.get(env.STATS.idFromName("all"));
 
 /** Every action, for both ways in. Gives [what to answer, status, the key to keep: undefined = no change, "" = forget]. */
-async function act(env, hit, m, p, key, b, mayMake) {
+async function act(env, count, m, p, key, b, mayMake) {
   const need = () => { if (!key && mayMake) return key = rnd(16); };                                          // the first save makes the key
   const c = p.startsWith("p/") ? p.slice(2) : "";
   if (c) {
@@ -81,8 +118,9 @@ async function act(env, hit, m, p, key, b, mayMake) {
       const r = await (await person(env, key)).put(c, b.rev, { s: d.s, ts: +d.ts || 0, dev: String(d.dev || "").slice(0, 40), p: Number.isFinite(d.p) ? Math.max(0, Math.min(100, Math.round(d.p))) : null }, b.bye === 1);
       if (r.conflict) return [{ rev: r.rev, doc: r.doc }, 409, made];
       if (r.full) return [{ error: "full" }, 429, made];
-      if (r.isNew) hit("all", "new");
-      if (r.firstToday) hit(c, "learn");
+      const did = r.fresh.filter(x => x[0] === "i" || x[0] === "t").length;
+      const rows = [...(r.isNew ? [["all", "new", 1]] : []), ...(r.firstAny ? [["all", "learn", 1]] : []), ...(r.firstToday ? [[c, "learn", 1]] : []), ...(did ? [[c, "did", did]] : [])];
+      if (rows.length || r.fresh.length) count(rows, c, r.fresh);
       return [{ rev: r.rev, ...(r.doc ? { doc: r.doc } : {}) }, 200, made];
     }
   }
@@ -99,12 +137,15 @@ async function act(env, hit, m, p, key, b, mayMake) {
     const code = String(b.code || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
     const k = code.length === 6 ? await env.PAIR.get(env.PAIR.idFromName(code)).take() : "";
     if (!k) return [{ error: "code" }, 404];
-    if (k !== key) hit("all", "join");
+    if (k !== key) count([["all", "join", 1]]);
     return [{ ok: true }, 200, k];
   }
   if (p === "me" && m === "DELETE") { if (key) await (await person(env, key)).wipe(); return [{ ok: true }, 200, ""]; }
-  if (p === "hit" && m === "POST") { if (!COURSE.test(b.c || "") || b.w !== "open") return [{ error: "hit" }, 400]; hit(b.c, b.w); return [{ ok: true }, 200]; }
-  if (p === "numbers" && m === "POST") { if (!env.OWNER_H || (await sha("owner:" + String(b.code || "").trim())) !== env.OWNER_H) return [{ error: "code" }, 403]; return [{ rows: await stats(env).read() }, 200]; }
+  if (p === "hit" && m === "POST") { if (!COURSE.test(b.c || "") || b.w !== "open") return [{ error: "hit" }, 400]; 
+    // b.f: the first page this device opened today. t: phone or computer, i: iPhone or iPad, a: opened from the home screen
+    count([[b.c, "open", 1], ...(b.f ? [["all", "dev", 1], ["all", b.t === "ph" ? "ph" : "pc", 1], ...(b.i ? [["all", "ios", 1]] : []), ...(b.i && b.a ? [["all", "iosapp", 1]] : [])] : [])]);
+    return [{ ok: true }, 200]; }
+  if (p === "numbers" && m === "POST") { if (!env.OWNER_H || (await sha("owner:" + String(b.code || "").trim())) !== env.OWNER_H) return [{ error: "code" }, 403]; return [await stats(env).read(), 200]; }
   return [{ error: "not found" }, 404];
 }
 
@@ -113,18 +154,18 @@ export default {
     const u = new URL(req.url), p = u.pathname, m = req.method, from = req.headers.get("Origin");
     if (!p.startsWith("/api/")) return env.ASSETS.fetch(req);
     const body = async () => { const t = await req.text(); if (t.length > MAX) throw out({ error: "too big" }, 413); try { return JSON.parse(t || "{}") || {}; } catch { throw out({ error: "json" }, 400); } };
-    const hit = (c, w) => ctx.waitUntil(stats(env).hit(c, w).catch(() => {}));
+    const count = (...a) => ctx.waitUntil(stats(env).add(...a).catch(e => console.error(e)));
     // the pages on GitHub: one plain POST that holds the method, the path and the browser's key (site/api.js). only from our own address
     const cors = p === "/api/x" && from === env.PAGES ? { "Access-Control-Allow-Origin": from, "Vary": "Origin" } : null;
     try {
       if (p === "/api/x") {
         if (!cors || m !== "POST") return out({ error: "origin" }, 403);
         const q = await body(), key = /^[0-9a-f]{32}$/.test(q.k || "") ? q.k : "";
-        const [o, st, k] = await act(env, hit, String(q.m || ""), String(q.p || ""), key, q.b || {}, false);
+        const [o, st, k] = await act(env, count, String(q.m || ""), String(q.p || ""), key, q.b || {}, false);
         return out(q.p === "join" && k ? { ...o, k } : o, st, cors);
       }
       if (m !== "GET" && from !== u.origin) return out({ error: "origin" }, 403);                             // only our own pages may write
-      const [o, st, k] = await act(env, hit, m, p.slice(5), getKey(req), m === "GET" ? {} : await body(), true);
+      const [o, st, k] = await act(env, count, m, p.slice(5), getKey(req), m === "GET" ? {} : await body(), true);
       return out(o, st, k ? setKey(k) : k === "" ? { "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } : {});
     } catch (e) {
       if (e instanceof Response) { if (!cors) return e; const h = new Headers(e.headers); for (const x in cors) h.set(x, cors[x]); return new Response(e.body, { status: e.status, headers: h }); }
