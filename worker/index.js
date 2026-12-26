@@ -80,6 +80,7 @@ export class Pair extends DurableObject {
   async alarm() { await this.ctx.storage.deleteAll(); }
 }
 
+const FEW = 5;
 /** Counters only. n: day, course, what, how many. t: course, mark, how many students (since the start). Nothing here points at a person. */
 export class Stats extends DurableObject {
   constructor(ctx, env) {
@@ -97,6 +98,13 @@ export class Stats extends DurableObject {
     const d = day(); if (this.d !== d) { this.d = d; delete this.left.n; }
     for (const [x, w, by] of rows) this.up("n", 600, () => this.q.exec("SELECT COUNT(*) n FROM n WHERE d=?", d).one().n, "INSERT INTO n VALUES(?,?,?,?) ON CONFLICT(d,c,w) DO UPDATE SET n=n+excluded.n RETURNING n", "UPDATE n SET n=n+? WHERE d=? AND c=? AND w=?", [d, x, w], by);
     for (const w of fresh) this.up("t", 30000, () => this.q.exec("SELECT COUNT(*) n FROM t").one().n, "INSERT INTO t VALUES(?,?,?) ON CONFLICT(c,w) DO UPDATE SET n=n+excluded.n RETURNING n", "UPDATE t SET n=n+? WHERE c=? AND w=?", [c, w], 1);
+  }
+  // what everyone may see: the counts, but a mark of fewer than FEW students stays out, because in a small course it could point at someone.
+  // kept for five minutes, so many visitors do not read the whole table again and again
+  async open() {
+    if (this.pub && Date.now() - this.pub.at < 300000) return this.pub.v;
+    const r = await this.read(), v = { ...r, few: FEW, marks: r.marks.filter(x => x.w === "p:all" || x.n >= FEW) };
+    this.pub = { at: Date.now(), v }; return v;
   }
   async read() { return { today: day(), rows: this.q.exec("SELECT d,c,w,n FROM n ORDER BY d DESC, c, w LIMIT 5000").toArray(), marks: this.q.exec("SELECT c,w,n FROM t").toArray() }; }
 }
@@ -145,7 +153,7 @@ async function act(env, count, m, p, key, b, mayMake) {
     // b.f: the first page this device opened today. t: phone or computer, i: iPhone or iPad, a: opened from the home screen
     count([[b.c, "open", 1], ...(b.f ? [["all", "dev", 1], ["all", b.t === "ph" ? "ph" : "pc", 1], ...(b.i ? [["all", "ios", 1]] : []), ...(b.i && b.a ? [["all", "iosapp", 1]] : [])] : [])]);
     return [{ ok: true }, 200]; }
-  if (p === "numbers" && m === "POST") { if (!env.OWNER_H || (await sha("owner:" + String(b.code || "").trim())) !== env.OWNER_H) return [{ error: "code" }, 403]; return [await stats(env).read(), 200]; }
+  if (p === "numbers" && m === "POST") { if (!String(b.code || "").trim()) return [await stats(env).open(), 200]; if (!env.OWNER_H || (await sha("owner:" + String(b.code || "").trim())) !== env.OWNER_H) return [{ error: "code" }, 403]; return [await stats(env).read(), 200]; }
   return [{ error: "not found" }, 404];
 }
 
