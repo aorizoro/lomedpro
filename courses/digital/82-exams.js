@@ -1,11 +1,11 @@
 // exam questions sorted and solved for this page. the answers were compared with the first form (0000) of each exam
 const{ask,km,sd,ck,tt}=COURSE.$,D='https://drive.google.com/file/d/',x=(k,y,s,id,n)=>EXAMS[k]=[y,s,id?D+id+'/view':'',n||''];
-x('87q','תשפ״ז','הבוחן של השנה, מועד א׳','1kzWBssP9WH4ZBgG8IkUO8PUysttXomtp');
+x('87q','תשפ״ז','הבוחן של השנה, מועד א׳','1kzWBssP9WH4ZBgG8IkUO8PUysttXomtp');x('84q','תשפ״ד','בוחן אמצע','1n3kTCpUDDsLYsH8h8nqlpbHZz5hb-i40');x('79q','תשע״ט','בוחן אמצע','100cXAUCpi5va4xn_eEKcDOIPEIx4tmOI');x('68q','תשס״ח','בוחן אמצע','1nNHu5eg7_sgZSS08FJS3iePW_OwYky7N');
 x('86a','תשפ״ו','סמסטר א׳, מועד א׳','1VTNe-Sjh9MAVs7iWdSop4k3uDgT7d0nd');x('86b','תשפ״ו','סמסטר א׳, מועד ב׳','1NCS-r1T7TqozOFJP1uej0yaiQGJjRvsm');x('86d','תשפ״ו','הטופס של פרומקין (29.1)','1SESw46TvbnGcueLVMXHVmv4o_J58OE9E');
-x('85a','תשפ״ה','סמסטר א׳, מועד א׳','1PBrxiYSXXZofeBcr86_T8GQPr3CIsO-D');x('85b','תשפ״ה','סמסטר א׳, מועד ב׳','1LGVBEZCbWdjB00SLg1y0SCHLfSTr3DTR');
+x('85a','תשפ״ה','סמסטר א׳, מועד א׳','1PBrxiYSXXZofeBcr86_T8GQPr3CIsO-D');x('85y','תשפ״ה','סמסטר א׳, מועד א׳, טופס פתוח','');x('85b','תשפ״ה','סמסטר א׳, מועד ב׳','1LGVBEZCbWdjB00SLg1y0SCHLfSTr3DTR');
 x('84a','תשפ״ד','סמסטר א׳, מועד א׳','1y8t0F6UgRM5lfRNDULsO-Olihedy5_Wd');x('84b','תשפ״ד','סמסטר א׳, מועד ב׳','1t9WXjUSjYVqP2cVrvaawE73xxXEpSUfK');x('84c','תשפ״ד','מועד א׳, סמינרים (26.2)','13enJBKxmhLyMIOcyqrfEIY5l6kmYLoMN');
 x('83a','תשפ״ג','סמסטר א׳, מועד א׳','1KPdIhcnFNWF0Xe7pTkgkLNTRf7SmWXsI');x('83b','תשפ״ג','סמסטר א׳, מועד ב׳','18mo5-4FuFiYSbwg55pjt8MVxkr9mUXED');x('83c','תשפ״ג','סמסטר א׳, מועד ג׳','1N_cikfjgTaFfpiuNf4aRfxEhcMMAOMl6');
-x('82a','תשפ״ב','סמסטר א׳, מועד א׳','1qmCbDL3V8Nrlo4UZZpN5FTmEueTd4raw');x('82b','תשפ״ב','סמסטר א׳, מועד ב׳','1l11SxrHRzz7qMMsLa4zyZApGrZrpDbn4');x('82e','תשפ״ב','סמסטר א׳, מועד א׳, אלקטרוניקה','1LnSs6ffgxJrYFRTpbR3X0DunmK85V4f5');
+x('82a','תשפ״ב','סמסטר א׳, מועד א׳','1qmCbDL3V8Nrlo4UZZpN5FTmEueTd4raw');x('82b','תשפ״ב','סמסטר א׳, מועד ב׳','1l11SxrHRzz7qMMsLa4zyZApGrZrpDbn4');x('82e','תשפ״ב','סמסטר א׳, מועד א׳, אלקטרוניקה','1y3_w_43xVt5IHU0Cgx1hcSB1z8z31EK0');
 const q86a=sd([['00',70,50],['01',250,50],['11',160,150]],[['00','00','0/0',undefined,200],['00','01','1/0'],['01','01','1/1',undefined,-20],['01','11','0/0'],['11','00','0/1'],['11','01','1/0']],{w:320,h:185});
 // ---- open questions ----
 ask(

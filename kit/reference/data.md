@@ -93,7 +93,7 @@ Texts: a new line is a new paragraph, `- ` and `1. ` make lists, `**bold**`, `$f
 
 ## Mock exam
 
-`MOCK.push({id:'m1', t, mins:180, pick:5, q:[['a1a',10],['b1b',12]]})`: question id and points. `pick`: he answers that many of them. `pickIn:[0,6]`: he chooses only among questions 1 to 6, the rest are compulsory. `capIn:[0,8,60]`: questions 1 to 8 together give at most 60. The grade never passes 100. A question with parts: `[['a1a','a1b'],[12,8]]`. `cap`: the most points the multiple choice part can give. `about`: one line on the format.
+`MOCK.push({id:'m1', t, mins:180, pick:5, q:[['a1a',10],['b1b',12]]})`: question id and points. `pick`: he answers that many of them. `pickIn:[0,6]`: he chooses only among questions 1 to 6, the rest are compulsory. `capIn:[0,8,60]`: questions 1 to 8 together give at most 60. `quiz:1`: a midterm quiz. It is listed separately and stays out of the day plan. Order the list with the exams closest to this year's first: the day plan takes the first ones, and leaves the very first for last. The grade never passes 100. A question with parts: `[['a1a','a1b'],[12,8]]`. `cap`: the most points the multiple choice part can give. `about`: one line on the format.
 
 ## Figure
 

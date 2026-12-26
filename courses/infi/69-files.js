@@ -2,6 +2,7 @@
 COURSE.files={K01:['סדרות, חלק ראשון','1rvy9Pq3929-gzjmPom9_zCQBxe7Gj1s8'],K02:['סדרות, חלק שני','1KcIhjCxpI3qHRH1xileeDJggcqTvFW8v'],K03:['גבולות, חלק ראשון','1ubdvq2ERVrQXP9AUJpg73EtbUGwjo453'],K04:['גבולות, חלק שני','1u-XiNrHfM51OeHsr2VhoU2XBLUpwjTIu'],K05:['גבולות, חלק שלישי','1fvbSMXhpSEmMhdrqXE49VCgNCekrtUWh'],K06:['רציפות, חלק ראשון','1qaHN1O77cWzA8dWbOpgd_9xL6m7cK9Os'],K07:['רציפות, חלק שני','1aB5jmVaq4P2oHGFheNDMJCZKEKfM7FKS'],K08:['גזירות, חלק שלישי','18IhAF9T77IoCB-0ihekbcZEQ_5UxdUpq'],K09:['גזירות, חלק ראשון','1VrnIGq0WmrV2_2pmfo_QNiaTfxq1VFXu'],K10:['גזירות, חלק שני','1xTU7_9M-1HG4DjDZlfAH1WHH2l1NFpkE'],K11:['אסימפטוטות','1yvXpMRQHnqfNZwG-l8D9JvmyO35xMNZ8'],
 V01:['חקירת פונקציה, מצגת','1TxG7ex0Skr2-8l4uBrMuaEkCbPc9X_tW'],
 V02:['גזירות, מצגת','10rryI_YMxEcHfQqQofCQ-At35fpjVvL9'],
+V03:['לגרנז׳ ולופיטל, הרצאה של השנה','1Va1VaPFujdT1uDAgVezoKJY_cendJPQV'],
 H01:["טכניקות פתרון וסיכומים קצרים",'1XkzEWG-vfpyxG6Gz76dyO-fkutzlsXTq'],
 E01:["סדרות, לפי פטרון",'1jLX6f7J32P7InUDxgaejjV4Xg8Ah3rpp'],
 E02:["גבולות ורציפות, לפי פטרון",'1vtbc3qbGWBTcpnd-CX0u3L_Hugi1hO3_'],
