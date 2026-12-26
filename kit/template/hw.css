@@ -14,3 +14,6 @@ h3[id^=sec]{scroll-margin-top:130px}
 .lg{border-top:1px solid var(--line,#0002);margin-top:8px;padding-top:10px}
 .lg p{margin:0 0 7px}
 .lg details{margin-top:12px}
+.lgn{margin-bottom:10px}
+.lgn button{min-height:42px}
+.lgn{scroll-margin-bottom:90px}
