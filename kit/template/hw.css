@@ -8,3 +8,9 @@
 .ex .hwq .lng .katex,.ex .hwi .lng .katex{white-space:normal}.ex .hwq{padding-inline:10px}.ex .hwb{padding-inline:12px}.hwb .row button{white-space:nowrap}
 .run{background:var(--sf)!important;border-style:dashed!important}.run mark{background:var(--yellow-t);color:inherit;border-radius:4px;padding:0 5px}
 h3[id^=sec]{scroll-margin-top:130px}
+
+.nxl{display:block;height:.4em}
+.lgb{margin:8px 0;min-height:42px}
+.lg{border-top:1px solid var(--line,#0002);margin-top:8px;padding-top:10px}
+.lg p{margin:0 0 7px}
+.lg details{margin-top:12px}
