@@ -1,8 +1,8 @@
 Object.assign(COURSE,{
  id:'digital-lev-5787', title:'מערכות ספרתיות למבחן', short:'מערכות ספרתיות', exam:'2027-02-01', updated:'25.12.2026',
  search:'Hebrew exam-prep page for the Digital Systems (digital logic) course at Machon Lev. From zero: number bases, two\'s complement, codes and Hamming, Boolean algebra, Karnaugh maps, Quine-McCluskey, multiplexers and decoders, adders, flip-flops, state machines, counters. Interactive Karnaugh map, state machine and flip-flop tools, and real past exam questions with checked answers.',
- freqN:18,
- freq:{base:17,sign:13,codes:10,dist:17,bool:11,full:14,canon:8,kmap:17,qm:11,comb:18,mux:16,adder:13,ff:6,fsm:17,design:12,analysis:15,count:7},
+ freqN:19,
+ freq:{base:18,sign:14,codes:11,dist:18,bool:12,full:14,canon:9,kmap:18,qm:11,comb:19,mux:17,adder:14,ff:6,fsm:17,design:13,analysis:16,count:8},
  groups:[
   {t:'עד הבוחן: מספרים וקודים',hue:'teal',ch:['base','sign','codes','dist']},
   {t:'עד הבוחן: לוגיקה ופישוט',hue:'blue',ch:['bool','full','canon','kmap','qm']},

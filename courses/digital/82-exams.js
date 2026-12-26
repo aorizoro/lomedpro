@@ -5,7 +5,7 @@ x('86a','תשפ״ו','סמסטר א׳, מועד א׳','1VTNe-Sjh9MAVs7iWdSop4k3u
 x('85a','תשפ״ה','סמסטר א׳, מועד א׳','1PBrxiYSXXZofeBcr86_T8GQPr3CIsO-D');x('85b','תשפ״ה','סמסטר א׳, מועד ב׳','1LGVBEZCbWdjB00SLg1y0SCHLfSTr3DTR');
 x('84a','תשפ״ד','סמסטר א׳, מועד א׳','1y8t0F6UgRM5lfRNDULsO-Olihedy5_Wd');x('84b','תשפ״ד','סמסטר א׳, מועד ב׳','1t9WXjUSjYVqP2cVrvaawE73xxXEpSUfK');x('84c','תשפ״ד','מועד א׳, סמינרים (26.2)','13enJBKxmhLyMIOcyqrfEIY5l6kmYLoMN');
 x('83a','תשפ״ג','סמסטר א׳, מועד א׳','1KPdIhcnFNWF0Xe7pTkgkLNTRf7SmWXsI');x('83b','תשפ״ג','סמסטר א׳, מועד ב׳','18mo5-4FuFiYSbwg55pjt8MVxkr9mUXED');x('83c','תשפ״ג','סמסטר א׳, מועד ג׳','1N_cikfjgTaFfpiuNf4aRfxEhcMMAOMl6');
-x('82a','תשפ״ב','סמסטר א׳, מועד א׳','1qmCbDL3V8Nrlo4UZZpN5FTmEueTd4raw');x('82b','תשפ״ב','סמסטר א׳, מועד ב׳','1l11SxrHRzz7qMMsLa4zyZApGrZrpDbn4');
+x('82a','תשפ״ב','סמסטר א׳, מועד א׳','1qmCbDL3V8Nrlo4UZZpN5FTmEueTd4raw');x('82b','תשפ״ב','סמסטר א׳, מועד ב׳','1l11SxrHRzz7qMMsLa4zyZApGrZrpDbn4');x('82e','תשפ״ב','סמסטר א׳, מועד א׳, אלקטרוניקה','1LnSs6ffgxJrYFRTpbR3X0DunmK85V4f5');
 const q86a=sd([['00',70,50],['01',250,50],['11',160,150]],[['00','00','0/0',undefined,200],['00','01','1/0'],['01','01','1/1',undefined,-20],['01','11','0/0'],['11','00','0/1'],['11','01','1/0']],{w:320,h:185});
 // ---- open questions ----
 ask(
