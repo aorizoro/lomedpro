@@ -7,7 +7,7 @@ The unit of the page. It fits one screen or two on a phone, and ends with someth
 | Part | What it is |
 |---|---|
 | `say` | One sentence in plain Hebrew, no symbols: "הנגזרת אומרת כמה תלול הגרף בנקודה אחת." |
-| `fig` | One thing to move, and a line of words that says what just happened ("עובר חלק. גזירה!"). |
+| `fig` | One thing to move, and a line of words that says what just happened ("עובר חלק. גזירה!"). Every idea has one unless there is nothing to see in it. It opens in a state that asks to be moved (a jump, a missing piece), not on the finished answer. |
 | `body` | Two or three sentences that explain what he saw. |
 | `write` | The bridge to the exam: each thing in Hebrew, and beside it what to write. Points are given for notation, so an idea that is examined always has it. |
 | `again` | The same idea through something from daily life: a speedometer, a bicycle, a queue. A different road, not the same words again. |

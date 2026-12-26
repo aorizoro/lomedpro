@@ -9,6 +9,7 @@ const bit=(a,v,l,c='')=>`<button class="bt ${v==='1'||v===1?'on':''} ${c}" data-
 const slide=(a,l,v,lo,hi)=>`<div class="sl"><label>${l}</label><input type="range" data-a="${a}" min="${lo}" max="${hi}" value="${v}" aria-label="${l.replace(/[$\\]/g,'')}"><output>${v}</output></div>`;
 const say=(t,k)=>`<p class="verd ${k===1?'yes':k===0?'no':''}" aria-live="polite">${COURSE.$.neg(t)}</p>`;
 const DG='0123456789ABCDEF';
+COURSE.$.dw={app,seg,bit,slide,say};
 
 FIG.weights=app('סיביות עם משקלים',()=>({b:[0,0,0,1,0,1,1,0]}),s=>{const v=s.b.reduce((a,x)=>a*2+x,0);return`<div class="bits s8">${s.b.map((x,k)=>bit('b:'+k,x,String(1<<(7-k)))).join('')}</div>`+say(`<bdi dir="ltr">${s.b.map((x,k)=>x?1<<(7-k):0).filter(Boolean).join(' + ')||0} = <b class="c-green">${v}</b></bdi>`)+`<p class="cap">בבסיס 16, ארבע סיביות לכל ספרה: <b class="mono">${DG[v>>4]}${DG[v&15]}</b></p>`},(s,a,v)=>{s.b[v]^=1});
 

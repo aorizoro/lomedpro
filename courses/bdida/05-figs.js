@@ -9,6 +9,7 @@ const say=(t,k)=>`<p class="verd ${k===1?'yes':k===0?'no':''}" aria-live="polite
 const F=n=>n<2?1:n*F(n-1),C=(n,k)=>k<0||k>n?0:Math.round(F(n)/F(k)/F(n-k)),perms=a=>a.length<2?[a]:a.flatMap((x,k)=>perms([...a.slice(0,k),...a.slice(k+1)]).map(p=>[x,...p]));
 const cells=(w,cls)=>`<span class="rowb ltr" style="display:inline-flex;margin:3px;gap:1px;direction:${cls?'rtl':'ltr'}">${w.map(([t,c])=>`<span class="cell ${c||''}" style="width:26px;height:30px">${t}</span>`).join('')}</span>`;
 const num=x=>x.toLocaleString('en-US');
+COURSE.$.dw={app,seg,slide,say,perms,C,F};
 
 FIG.tree=app('עץ של בחירות',()=>({a:3,b:2,c:2}),s=>{const W=300,H=150,n=s.a*s.b*s.c,o=[];for(let x=0;x<s.a;x++){const X=(x+.5)*W/s.a;o.push(`<path class="on" d="M${W/2} 8L${X} 52"/>`);for(let y=0;y<s.b;y++){const Y=(x+(y+.5)/s.b)*W/s.a;o.push(`<path class="ln" d="M${X} 52L${Y} 98"/>`);for(let z=0;z<s.c;z++){const Z=(x+(y+(z+.5)/s.c)/s.b)*W/s.a;o.push(`<path class="ln" d="M${Y} 98L${Z} 138"/><circle cx="${Z}" cy="140" r="${n>20?3:5}" fill="var(--brand)"/>`)}}}return slide('a','סוגי לחם',s.a,1,4)+slide('b','סוגי גבינה',s.b,1,4)+slide('c','עם מלפפון או בלי, ועוד',s.c,1,3)+`<svg class="dg" viewBox="0 0 ${W} ${H}" role="img" aria-label="עץ בחירות">${o.join('')}</svg>`+say(`בכל התפצלות כופלים: $${s.a}·${s.b}·${s.c}=\\gn{${n}}$ כריכים, אחד לכל עיגול למטה.`,1)},(s,a,v)=>{s[a]=v});
 
