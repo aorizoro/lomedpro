@@ -24,7 +24,7 @@ CH.push({ k:'deriv', t, glyph:"$f'(x)$", opt:1?,   // k: a-z0-9. opt: not counte
   keys:['לזכור למבחן'],
   demo:{t, p, fig?, lines:[[say, formula?]]},      // or an array. opens line by line
   traps:[{h, bad, good, why}],
-  check:question,                                 // answering it marks the chapter as done. without it: all ideas done
+  check:question,                                 // answering it marks the chapter as done. a must: without it the step 'practice' (drills, homework, cards) is not shown
   drills:[{p, s}],                                // the method, easy to hard
   cards:[{f, b}, {f, v:0|1, b}],                  // flip card, or true/false
   src:[['hw3','שאלה 2']] })
