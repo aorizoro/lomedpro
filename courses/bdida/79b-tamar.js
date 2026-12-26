@@ -877,4 +877,6 @@ $f(X)=\{b\}$ וגם $f(Y)=\{b\}$, ולכן $f(X)\cap f(Y)=\{b\}$.
 $\{a_1\}\cap\{a_2\}\ne\varnothing$, ולכן $a_1=a_2$.
 האיברים היו כלשהם, ולכן $f$ חח״ע. מ.ש.ל.
 **איפה נופלים:** בוחרים $X=Y=A$. אז השוויון נכון תמיד, ולא לומדים ממנו כלום.
-`)}
+`)
+// each sheet of proofs stands next to the exercise sheet of the same topic
+const O=['t1','m1','t2','m2','m3','t3','m4'];HW.sort((a,b)=>(O.indexOf(a.id)+1||99)-(O.indexOf(b.id)+1||99))}

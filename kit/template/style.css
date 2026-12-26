@@ -113,3 +113,5 @@ b.c-blue,b.c-teal,b.c-green,b.c-purple,b.c-pink,b.c-red,b.c-orange,b.c-yellow{co
 .nt{justify-content:flex-start;text-align:start;gap:12px;padding:10px 20px;max-width:100%;line-height:1.35}.nt small{display:block;font-size:15px}
 .pf{margin:10px 0 14px}.pf>summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--h,inherit)}.pf>summary::-webkit-details-marker{display:none}.pf[open]>summary{background:var(--t)}.pf ol{margin:12px 0 0;padding-inline-start:26px}.pf li{padding:4px 0 6px;border-bottom:1px solid var(--line)}.pf li:last-child{border:0}.pf li p{margin-bottom:4px}
 @media print{nav,.noprint,.modes,.row,header .row,#kit-tip{display:none!important}body{background:#fff!important}details{break-inside:avoid}.ex{border:0!important;border-bottom:1px solid #999!important}.pf>summary{border:0;padding:0}}
+
+.map a .mk{align-self:flex-start;margin-top:6px;padding:1px 8px;border:1.5px solid currentColor;border-radius:99px;font-style:normal;font-size:13px;font-weight:700;line-height:1.5}
