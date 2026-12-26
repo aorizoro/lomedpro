@@ -12,7 +12,7 @@ const fn=(k,name)=>{const L=cpp(k).split('\n'),i=L.findIndex(l=>/^[A-Za-z]/.test
 const T=s=>String(s||'').split(/(<pre[\s\S]*?<\/pre>)/).map((x,i)=>i%2?x:x.replace(/`([^`]+)`/g,(_,c)=>`<code>${esc(c)}</code>`)).join('');
 const HW=[],LOCK={},bad=[];
 const G=(t,nw,see,intro,q)=>({t:T(t),nw:T(nw),in:T(intro),see,q:q.map(([src,must,ch,p,h,sol])=>[src,must,ch,T(p),T(h),T(sol)])});
-const sheet=(o,...g)=>HW.push({...o,...(o.note?{note:T(o.note)}:{}),g});
+const sheet=(o,...g)=>HW.push({...o,...(o.due?{lock:1}:{}),...(o.note?{note:T(o.note)}:{}),g});
 new Function('sheet','G','pre','run','full','fn',rd('hw/sheets.js'))(sheet,G,pre,run,full,fn);
 if(has('private/hw-open.js'))new Function('LOCK','pre','run','full','fn',rd('private/hw-open.js'))(LOCK,pre,run,full,fn);
 let page=rd('page.html');const old=/\/\*HWL\*\/([\s\S]*?)\/\*HWL end\*\//.exec(page),pack=Object.keys(LOCK).length?Object.entries(LOCK).map(([k,v])=>`HWL.${k}='${Buffer.from(JSON.stringify(Object.fromEntries(Object.entries(v).map(([a,b])=>[a,T(b)])))).toString('base64')}';`).join('\n'):old?old[1].trim():'';
