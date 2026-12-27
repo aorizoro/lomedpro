@@ -20,8 +20,9 @@ $Σ$ רשימת האחדות, $Π$ רשימת האפסים.`);
 S('מעגלים צירופיים','purple',`**חצי מחבר:** $S=x⊕y$ , $C=xy$
 **מחבר מלא:** $S=x⊕y⊕C_{in}$ , $C_{out}=xy+C_{in}(x⊕y)$
 **מפענח:** $n$ כניסות, $2^n$ יציאות, אחת פעילה.
-**מקודד:** $2^n$ כניסות, מוציא את מספר הכניסה.
+**מקודד:** $2^n$ כניסות, מוציא את מספר הכניסה הדולקת. מקודד עדיפות: אם דולקות כמה, הגבוהה מנצחת.
 **מרבב:** בוחר כניסה אחת לפי הבקרה. **מפלג:** מעביר לכניסה שנבחרה.`.replace('מעביר לכניסה שנבחרה','שולח את הכניסה ליציאה שנבחרה'));
+S('השמות באנגלית','purple',tt(['בעברית','באנגלית'],[['מפענח','<bdi dir="ltr">Decoder</bdi>'],['מקודד','<bdi dir="ltr">Encoder</bdi>'],['מקודד עדיפות','<bdi dir="ltr">Priority Encoder</bdi>'],['מרבב, בורר','<bdi dir="ltr">Multiplexer (MUX)</bdi>'],['מפלג','<bdi dir="ltr">Demultiplexer (DEMUX)</bdi>'],['חצי מחבר','<bdi dir="ltr">Half Adder</bdi>'],['מחבר מלא','<bdi dir="ltr">Full Adder</bdi>'],['נשא','<bdi dir="ltr">Carry</bdi>'],['משווה','<bdi dir="ltr">Comparator</bdi>'],['אפשור','<bdi dir="ltr">Enable (EN)</bdi>'],['מהפך','<bdi dir="ltr">Inverter (NOT)</bdi>'],['אדיש','<bdi dir="ltr">Don\'t care</bdi>'],['מפת קרנו','<bdi dir="ltr">Karnaugh map</bdi>'],['דלגלג','<bdi dir="ltr">Flip-Flop</bdi>'],['אוגר','<bdi dir="ltr">Register</bdi>'],['מונה','<bdi dir="ltr">Counter</bdi>'],['מכונת מצבים','<bdi dir="ltr">State machine</bdi>'],['גלישה','<bdi dir="ltr">Overflow</bdi>']]));
 S('דלגלגים','orange',`**המצב הבא:**
 - D: $Q*=D$
 - T: $Q*=T⊕Q$
