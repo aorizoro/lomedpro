@@ -1,5 +1,5 @@
 Object.assign(COURSE,{
- id:'infi1-lev-5787', title:'אינפי 1 למבחן', fonts:'Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700', short:'אינפי 1', exam:'2027-01-27', updated:'25.12.2026', links:[['when-thm','book','כל המשפטים, עם הוכחות מלאות']],
+ id:'infi1-lev-5787', title:'אינפי 1 למבחן', fonts:'Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700', short:'אינפי 1', exam:'2027-01-27', updated:'1.1.2027', links:[['when-thm','book','כל המשפטים, עם הוכחות מלאות']],
  search:'Hebrew exam-prep page for the Calculus 1 course at Machon Lev. One idea at a time, with graphs to move, how to write it in the exam, and real past exam questions with hints and full solutions. Includes a builder for limit definitions, line by line proofs, and full mock exams in the old and new format. Tracks progress. Looks like a squared maths notebook with an orange punched strip.',
  freqN:33,
  freq:{lim:24,def:31,seq:12,cont:22,deriv:32,tan:13,inv:30,asy:28,ext:8,eq:19,int:33,defint:18,area:17,proofs:23},

@@ -1,5 +1,5 @@
 Object.assign(COURSE,{
- id:'physics-a-lev-5787', title:'פיזיקה א׳ למבחן', short:'פיזיקה', exam:'2027-02-04', updated:'25.12.2026',
+ id:'physics-a-lev-5787', title:'פיזיקה א׳ למבחן', short:'פיזיקה', exam:'2027-02-04', updated:'1.1.2027',
  search:'Hebrew exam-prep page for Physics for Computer Engineering (141001) at Machon Lev, taken by software engineering students. From zero: motion on a line, free fall, vectors, horizontal throw, Newton\'s laws, inclines and pulleys, friction, circular motion, work and energy, springs, vertical circle, momentum, collisions, simple harmonic motion. Interactive figures, the sample exam solved in full, and the course exercise sheets.',
  groups:[
   {t:'תנועה',hue:'blue',ch:['line','fall','vec','proj']},
